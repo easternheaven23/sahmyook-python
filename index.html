@@ -1,82 +1,511 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>동해삼육초등학교 파이썬 1·2차시 통합 교안</title>
-<style>
-*{box-sizing:border-box} html,body{margin:0;height:100%;overflow:hidden}body{display:flex;flex-direction:column;background:#f1f5f9;color:#17233a;font:16px/1.45 'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif}.switcher{background:#101c30;color:white;padding:12px max(16px,calc((100vw - 1180px)/2));box-shadow:0 3px 12px #0d18252a;z-index:10;flex:none}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.brand{font-size:16px;font-weight:800;letter-spacing:.3px}.version{color:#bbcbdf;font-size:12px;white-space:nowrap}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{font:inherit;text-align:left;cursor:pointer;border:1px solid #50627d;border-radius:10px;padding:9px 13px;background:#23354f;color:#e2e8f0;line-height:1.35}button strong{display:block;font-size:18px}button small{font-size:13px;display:block}button[aria-selected=true]{background:#e1f5ef;color:#125a50;border-color:#84e4ca;box-shadow:inset 0 -3px #2ba78e}button:focus-visible{outline:3px solid #facc15;outline-offset:2px}.workspace{flex:1;min-height:0;position:relative}iframe{border:0;width:100%;height:100%;display:block;background:#f1f5f9}iframe[hidden]{display:none}.note{color:#b9c9da;font-size:12px;margin:7px 0 0}@media(max-width:600px){.switcher{padding:8px}.brand{font-size:13px}button{padding:7px 9px}button strong{font-size:15px}button small{font-size:11px}.note{font-size:11px}} 
-</style></head><body>
-<div class="switcher"><div class="top"><div class="brand">🐍 PYTHON ADVENTURE · 첫 파이썬과 대화형 로봇</div><div class="version">동해삼육초등학교 · ver0.2</div></div><div class="tabs" role="tablist" aria-label="차시 선택">
-<button id="tab-1" role="tab" aria-selected="true" aria-controls="lesson-1"><strong>1차시</strong><small>순차 실행 · 문자 캐릭터</small></button>
-<button id="tab-2" role="tab" aria-selected="false" aria-controls="lesson-2" tabindex="-1"><strong>2차시</strong><small>입력과 출력 · 대화형 로봇</small></button></div><p class="note">차시를 바꿔도 코드·퀴즈 점수는 유지됩니다. 새로고침하거나 창을 닫기 전에는 작품을 저장하세요.</p></div>
-<div class="workspace">
-<iframe id="lesson-1" title="1차시 순차 실행 · 문자 캐릭터" role="tabpanel" aria-labelledby="tab-1" allow="clipboard-write" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;삼육초 파이썬 1차시&lt;/title&gt;&lt;style&gt;
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17233a;font:18px/1.6 &#x27;Malgun Gothic&#x27;,&#x27;Apple SD Gothic Neo&#x27;,system-ui,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 17px;font-weight:700;background:#e8edf4;color:#1b2840}button:hover{filter:brightness(.95)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1b83ff;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}header{background:#14243b;color:white;padding:32px max(20px,calc((100vw - 1180px)/2));border-bottom:6px solid var(--accent)}header small{color:#b5d3e2;font-weight:700;letter-spacing:1px}h1{font-size:clamp(29px,4vw,46px);line-height:1.2;margin:10px 0}h2{font-size:clamp(24px,3vw,32px);margin:0 0 14px}h3{font-size:22px;margin:12px 0}p{margin:8px 0 15px}main{max-width:1180px;margin:auto;padding:20px}nav{position:sticky;top:0;z-index:5;background:#f1f5f9;padding:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav button.active,.primary{background:var(--accent);color:white}.score{margin-left:auto;background:#fff;border:1px solid #c8d3e1;border-radius:12px;padding:8px 13px;font-weight:bold}.panel{display:none;background:white;border:1px solid #d9e2ec;border-radius:18px;padding:clamp(16px,3vw,30px);box-shadow:0 4px 16px #182c4510;margin-bottom:20px}.panel.active{display:block}.hero{background:var(--pale);padding:20px;border-radius:14px;margin:15px 0;font-size:23px;font-weight:bold}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.mini{border:1px solid #dae2ea;border-radius:12px;padding:14px;background:#fafbfe}.mini strong{display:block;color:var(--accent);font-size:22px}.blocks{padding:15px;background:#f5f7fa;border-radius:12px;min-height:130px}.block{background:#327cb7;color:white;font-weight:bold;border-radius:7px;padding:9px 15px;margin:4px 0;box-shadow:inset 0 -3px #0002;width:fit-content}.block.control{background:#bd7115}.block.inside{margin-left:30px}.block.var{background:#ac6323}pre,textarea.code{white-space:pre-wrap;overflow-wrap:anywhere;background:#14243b;color:#d6fce6;font:clamp(17px,2vw,22px)/1.55 Consolas,&#x27;D2Coding&#x27;,&#x27;Courier New&#x27;,monospace;border-radius:12px;padding:17px;margin:0;tab-size:4}textarea{width:100%;border:1px solid #aab8c9;border-radius:10px;padding:12px;resize:vertical}textarea.code{min-height:250px;white-space:pre;overflow:auto}label{display:block;font-weight:700;margin:10px 0 5px}.tip{background:#fff7df;border-left:5px solid #d99a22;padding:12px 16px;border-radius:8px;margin:15px 0}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tasks button.selected{background:var(--accent);color:white}.output{min-height:170px;max-height:340px;overflow:auto;background:#0c1a27;color:#b8f5cc}.status{font-size:15px;color:#526278}.feedback{padding:10px 14px;border-radius:9px;background:#e8f0fa;margin-top:9px}.good{background:#e0f5e7;color:#185d38}.bad{background:#fff0eb;color:#943b2a}.quiz{padding:16px 0;border-bottom:1px solid #e0e6ed}.quiz button{display:block;margin:7px 0;text-align:left;width:100%;font-weight:500}.quiz button.correct{background:#d8f5e3;color:#175d36}.quiz button.wrong{background:#ffe0d7;color:#87311c}.gridmap{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:#17263b;padding:9px;border-radius:12px;max-width:600px;margin:15px auto}.cell{aspect-ratio:1;background:#dce5ed;border-radius:5px;display:grid;place-items:center;font-size:clamp(18px,4vw,36px);line-height:1}.cell.wall{background:#45556c}.cell.trail{background:#ace4d4}.demo{padding:16px;border:2px solid var(--accent);border-radius:14px;margin:18px 0}.demo input{max-width:100%;padding:9px;border:1px solid #aab8c9;border-radius:8px}.demo pre{margin-top:10px}.foot{font-size:14px;color:#607086;text-align:center;padding:10px 0 35px}.presentation{font-size:22px}.presentation main{max-width:1450px}.presentation .panel{padding:35px}.presentation pre,.presentation textarea.code{font-size:26px}.presentation h2{font-size:37px}@media(max-width:760px){.cols,.cards{grid-template-columns:1fr}nav{position:static}.score{margin-left:0}.panel{padding:14px}header{padding:22px}main{padding:12px}}@media print{nav,.buttons,button{display:none!important}.panel{display:block!important;break-inside:avoid}.output{min-height:60px}}
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;small&gt;동해삼육초등학교 · PYTHON ADVENTURE · LEVEL 1 / 4&lt;/small&gt;&lt;h1 id=&quot;title&quot;&gt;&lt;/h1&gt;&lt;div id=&quot;subtitle&quot;&gt;&lt;/div&gt;&lt;/header&gt;&lt;main&gt;&lt;nav id=&quot;nav&quot;&gt;&lt;button data-tab=&quot;intro&quot; class=&quot;active&quot;&gt;1. 개념 탐험&lt;/button&gt;&lt;button data-tab=&quot;practice&quot;&gt;2. 코드 실습&lt;/button&gt;&lt;button data-tab=&quot;game&quot; id=&quot;gameTab&quot; hidden&gt;3. 보물찾기&lt;/button&gt;&lt;button data-tab=&quot;quiz&quot;&gt;복습 퀴즈&lt;/button&gt;&lt;button data-tab=&quot;finish&quot;&gt;마무리&lt;/button&gt;&lt;button id=&quot;projector&quot; aria-pressed=&quot;false&quot;&gt;큰 글씨&lt;/button&gt;&lt;span class=&quot;score&quot; id=&quot;score&quot;&gt;🏅 0 / 0점&lt;/span&gt;&lt;/nav&gt;
-&lt;section class=&quot;panel active&quot; id=&quot;intro&quot;&gt;&lt;h2&gt;오늘의 미션&lt;/h2&gt;&lt;div class=&quot;hero&quot; id=&quot;question&quot;&gt;&lt;/div&gt;&lt;p id=&quot;goal&quot;&gt;&lt;/p&gt;&lt;p id=&quot;introText&quot;&gt;&lt;/p&gt;&lt;div class=&quot;cols&quot;&gt;&lt;div&gt;&lt;h3&gt;블록코딩 (개념 그림)&lt;/h3&gt;&lt;div class=&quot;blocks&quot; id=&quot;blocks&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;h3&gt;파이썬 코드&lt;/h3&gt;&lt;pre id=&quot;compare&quot;&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;cards&quot; id=&quot;concepts&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tip&quot; id=&quot;tip&quot;&gt;&lt;/div&gt;&lt;div id=&quot;demo&quot; class=&quot;demo&quot;&gt;&lt;/div&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button class=&quot;primary&quot; data-go=&quot;practice&quot;&gt;코드 실습 시작 →&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;panel&quot; id=&quot;practice&quot;&gt;&lt;h2&gt;직접 코딩하고 실행해 보자!&lt;/h2&gt;&lt;p&gt;미션 선택 → 결과 예상 → 코드 수정 → 실행 → 결과 확인&lt;/p&gt;&lt;div class=&quot;buttons tasks&quot; id=&quot;tasks&quot;&gt;&lt;/div&gt;&lt;h3 id=&quot;taskTitle&quot;&gt;&lt;/h3&gt;&lt;p id=&quot;taskDesc&quot;&gt;&lt;/p&gt;&lt;div class=&quot;cols&quot;&gt;&lt;div&gt;&lt;label for=&quot;code&quot;&gt;파이썬 코드 (직접 수정)&lt;/label&gt;&lt;textarea id=&quot;code&quot; class=&quot;code&quot; spellcheck=&quot;false&quot; autocapitalize=&quot;off&quot; autocomplete=&quot;off&quot;&gt;&lt;/textarea&gt;&lt;div id=&quot;inputBox&quot;&gt;&lt;label for=&quot;answers&quot;&gt;입력값 (질문 순서대로 한 줄에 하나)&lt;/label&gt;&lt;textarea id=&quot;answers&quot; rows=&quot;3&quot; spellcheck=&quot;false&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button id=&quot;run&quot; class=&quot;primary&quot;&gt;▶ 실행&lt;/button&gt;&lt;button id=&quot;stop&quot; disabled&gt;■ 중지&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;예제 복원&lt;/button&gt;&lt;button id=&quot;copy&quot;&gt;코드 복사&lt;/button&gt;&lt;button id=&quot;save&quot;&gt;.py 저장&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;status&quot; id=&quot;engine&quot;&gt;첫 실행 시 인터넷에서 Python 엔진을 불러옵니다.&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;실행 결과&lt;/label&gt;&lt;pre class=&quot;output&quot; id=&quot;output&quot; aria-live=&quot;polite&quot;&gt;실행 버튼을 눌러 보세요!&lt;/pre&gt;&lt;details class=&quot;tip&quot;&gt;&lt;summary&gt;힌트 보기&lt;/summary&gt;&lt;p id=&quot;hint&quot;&gt;&lt;/p&gt;&lt;/details&gt;&lt;div id=&quot;taskCheck&quot; class=&quot;feedback&quot; hidden&gt;&lt;/div&gt;&lt;button id=&quot;done&quot;&gt;✓ 미션 완료 표시&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button class=&quot;primary&quot; id=&quot;nextTask&quot;&gt;다음 미션 →&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;panel&quot; id=&quot;game&quot;&gt;&lt;h2&gt;보물찾기 던전&lt;/h2&gt;&lt;p&gt;🤖 로봇을 🏆 보물까지 이동시키세요. 벽을 피하고 반복 횟수를 바꾸어 보세요.&lt;/p&gt;&lt;div id=&quot;stages&quot; class=&quot;buttons&quot;&gt;&lt;/div&gt;&lt;div class=&quot;cols&quot;&gt;&lt;div&gt;&lt;div id=&quot;map&quot; class=&quot;gridmap&quot; role=&quot;img&quot; aria-label=&quot;보물찾기 지도&quot;&gt;&lt;/div&gt;&lt;p id=&quot;stageDesc&quot;&gt;&lt;/p&gt;&lt;p class=&quot;status&quot;&gt;move(): 오른쪽 · up(): 위 · down(): 아래 · left(): 왼쪽 (이 교안의 게임 전용 명령)&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;gameCode&quot;&gt;보물찾기 코드&lt;/label&gt;&lt;textarea class=&quot;code&quot; id=&quot;gameCode&quot; spellcheck=&quot;false&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button id=&quot;gameRun&quot; class=&quot;primary&quot;&gt;▶ 로봇 이동&lt;/button&gt;&lt;button id=&quot;gameStop&quot; disabled&gt;■ 중지&lt;/button&gt;&lt;button id=&quot;gameReset&quot;&gt;다시 시작&lt;/button&gt;&lt;/div&gt;&lt;pre class=&quot;output&quot; id=&quot;gameOutput&quot; aria-live=&quot;polite&quot;&gt;코드를 실행해 보세요!&lt;/pre&gt;&lt;details class=&quot;tip&quot;&gt;&lt;summary&gt;힌트&lt;/summary&gt;&lt;p id=&quot;stageHint&quot;&gt;&lt;/p&gt;&lt;/details&gt;&lt;/div&gt;&lt;/div&gt;&lt;button data-go=&quot;quiz&quot; class=&quot;primary&quot;&gt;복습 퀴즈 →&lt;/button&gt;&lt;/section&gt;
-&lt;section class=&quot;panel&quot; id=&quot;quiz&quot;&gt;&lt;h2&gt;버그 헌터 · 복습 퀴즈&lt;/h2&gt;&lt;p&gt;정답을 고르면 10점! 틀려도 다시 도전할 수 있어요. 같은 문제는 한 번만 점수를 얻어요.&lt;/p&gt;&lt;div id=&quot;questions&quot;&gt;&lt;/div&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button id=&quot;quizReset&quot;&gt;퀴즈 다시 시작&lt;/button&gt;&lt;button data-go=&quot;finish&quot; class=&quot;primary&quot;&gt;마무리 →&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;panel&quot; id=&quot;finish&quot;&gt;&lt;h2&gt;오늘의 개발자 기록&lt;/h2&gt;&lt;div id=&quot;summary&quot; class=&quot;hero&quot;&gt;&lt;/div&gt;&lt;h3&gt;오늘 배운 것을 친구에게 설명해요.&lt;/h3&gt;&lt;p id=&quot;exit&quot;&gt;&lt;/p&gt;&lt;label for=&quot;reflection&quot;&gt;내가 수정한 것 / 어려웠던 것 / 다음에 만들고 싶은 것&lt;/label&gt;&lt;textarea id=&quot;reflection&quot; rows=&quot;4&quot; placeholder=&quot;한 문장만 써도 좋아요!&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button id=&quot;record&quot; class=&quot;primary&quot;&gt;나의 활동 기록 저장 (.txt)&lt;/button&gt;&lt;button data-go=&quot;intro&quot;&gt;처음으로&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;div class=&quot;foot&quot;&gt;동해삼육초등학교 · 파이썬 맛보기 통합 교안 · ver0.2&lt;br&gt;퀴즈 점수는 현재 브라우저 탭에서만 관리됩니다. 학생 데이터 수집 서버는 없습니다.&lt;/div&gt;&lt;/main&gt;
-&lt;script&gt;
-const D={&quot;n&quot;: 1, &quot;title&quot;: &quot;컴퓨터에게 말을 걸어 보자!&quot;, &quot;sub&quot;: &quot;나만의 문자 캐릭터 만들기&quot;, &quot;tag&quot;: &quot;순차 실행 · print()&quot;, &quot;color&quot;: &quot;#147d89&quot;, &quot;pale&quot;: &quot;#e4f7f6&quot;, &quot;icon&quot;: &quot;🤖&quot;, &quot;goal&quot;: &quot;글자로 명령을 써서 컴퓨터에게 말하게 하고, 나만의 캐릭터를 만들 수 있어요.&quot;, &quot;question&quot;: &quot;블록을 쌓지 않고 글자만 써도 컴퓨터가 움직일까요?&quot;, &quot;intro&quot;: &quot;여러분이 이미 아는 순차 실행! 블록을 위에서 아래로 실행하듯, 파이썬도 코드를 위에서 아래로 실행해요.&quot;, &quot;blocks&quot;: [&quot;안녕! 출력하기&quot;, &quot;나는 코딩왕! 출력하기&quot;, &quot;반가워! 출력하기&quot;], &quot;compare&quot;: &quot;print(\&quot;안녕!\&quot;)\nprint(\&quot;나는 코딩왕!\&quot;)\nprint(\&quot;반가워!\&quot;)&quot;, &quot;concept&quot;: [[&quot;print()&quot;, &quot;화면에 글자나 숫자를 보여주는 명령&quot;], [&quot;따옴표 \&quot; \&quot;&quot;, &quot;보여 줄 글자를 감싸요.&quot;], [&quot;괄호 ( )&quot;, &quot;print가 보여 줄 내용을 넣어요.&quot;]], &quot;tip&quot;: &quot;따옴표는 영어 입력 상태에서 입력해요. 코드가 실행되지 않으면 괄호와 따옴표가 짝을 이루는지 살펴봐요.&quot;, &quot;tasks&quot;: [[&quot;기본 1 · 첫 인사&quot;, &quot;세 줄을 실행하고 두 번째 인사말을 바꿔 보세요.&quot;, &quot;print(\&quot;안녕!\&quot;)\nprint(\&quot;나는 파이썬 개발자야!\&quot;)\nprint(\&quot;동해삼육초등학교\&quot;)&quot;, &quot;&quot;, &quot;세 줄이 위에서부터 차례대로 나타나요.&quot;], [&quot;기본 2 · 로봇 얼굴&quot;, &quot;눈과 입을 바꾸고 실행하세요.&quot;, &quot;print(\&quot;+-------+\&quot;)\nprint(\&quot;|  O O  |\&quot;)\nprint(\&quot;|  ___  |\&quot;)\nprint(\&quot;+-------+\&quot;)&quot;, &quot;&quot;, &quot;눈 O를 ^로 바꿔 보세요.&quot;], [&quot;도전 · 나만의 작품&quot;, &quot;캐릭터 이름과 모양을 바꾸고 최소 5줄로 작품을 완성하세요.&quot;, &quot;print(\&quot;+-------+\&quot;)\nprint(\&quot;|  ^ ^  |\&quot;)\nprint(\&quot;|  ___  |\&quot;)\nprint(\&quot;+-------+\&quot;)\nprint(\&quot;안녕! 나는 코딩봇!\&quot;)&quot;, &quot;&quot;, &quot;다섯 줄 이상, 두 곳 이상 수정하기!&quot;], [&quot;버그 헌팅&quot;, &quot;괄호가 빠졌어요. 고친 뒤 실행하세요.&quot;, &quot;print(\&quot;안녕!\&quot;&quot;, &quot;&quot;, &quot;마지막에 닫는 괄호 )를 넣어요.&quot;]], &quot;quiz&quot;: [[&quot;print(\&quot;안녕!\&quot;)의 결과는?&quot;, [&quot;안녕!&quot;, &quot;print&quot;, &quot;오류&quot;], 0, &quot;따옴표 안의 글자가 화면에 나와요.&quot;], [&quot;여러 줄의 코드는 어떤 순서로 실행될까요?&quot;, [&quot;아래에서 위&quot;, &quot;위에서 아래&quot;, &quot;아무 순서&quot;], 1, &quot;기본적으로 위에서 아래로 순서대로 실행해요.&quot;], [&quot;올바른 코드 찾기&quot;, [&quot;print(\&quot;반가워!\&quot;&quot;, &quot;print(반가워!)&quot;, &quot;print(\&quot;반가워!\&quot;)&quot;], 2, &quot;문자열을 따옴표로 감싸고 괄호를 닫아요.&quot;], [&quot;로봇의 눈을 바꾸려면?&quot;, [&quot;컴퓨터 재부팅&quot;, &quot;눈을 출력하는 문자열 수정&quot;, &quot;print를 삭제&quot;], 1, &quot;문자열을 바꾸면 출력 모양이 달라져요.&quot;]], &quot;exit&quot;: &quot;내가 수정한 캐릭터의 두 가지 특징을 친구에게 설명해요.&quot;};
-const $=s=&gt;document.getElementById(s);const el=(tag,text,cls)=&gt;{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};document.documentElement.style.setProperty(&#x27;--accent&#x27;,D.color);document.documentElement.style.setProperty(&#x27;--pale&#x27;,D.pale);
-$(&#x27;title&#x27;).textContent=D.icon+&#x27; &#x27;+D.title;$(&#x27;subtitle&#x27;).textContent=D.sub+&#x27;  |  &#x27;+D.tag;$(&#x27;question&#x27;).textContent=D.question;$(&#x27;goal&#x27;).textContent=&#x27;학습 목표: &#x27;+D.goal;$(&#x27;introText&#x27;).textContent=D.intro;$(&#x27;compare&#x27;).textContent=D.compare;$(&#x27;tip&#x27;).textContent=&#x27;💡 &#x27;+D.tip;$(&#x27;exit&#x27;).textContent=D.exit;
-D.blocks.forEach((b,i)=&gt;{let c=&#x27;block&#x27;;if(D.n===3&amp;&amp;i===0||D.n===4&amp;&amp;(i===0||i===2))c+=&#x27; control&#x27;;if(b.startsWith(&#x27;　&#x27;))c+=&#x27; inside&#x27;;if(D.n===2&amp;&amp;i===1)c+=&#x27; var&#x27;;$(&#x27;blocks&#x27;).append(el(&#x27;div&#x27;,b.trim(),c))});D.concept.forEach(([a,b])=&gt;{let c=el(&#x27;div&#x27;,null,&#x27;mini&#x27;);c.append(el(&#x27;strong&#x27;,a),el(&#x27;div&#x27;,b));$(&#x27;concepts&#x27;).append(c)});
-const tabs=[&#x27;intro&#x27;,&#x27;practice&#x27;,&#x27;game&#x27;,&#x27;quiz&#x27;,&#x27;finish&#x27;];function show(t){if(t===&#x27;game&#x27;&amp;&amp;D.n!==3)return;tabs.forEach(k=&gt;$(k).classList.toggle(&#x27;active&#x27;,k===t));document.querySelectorAll(&#x27;[data-tab]&#x27;).forEach(b=&gt;b.classList.toggle(&#x27;active&#x27;,b.dataset.tab===t));if(t===&#x27;finish&#x27;)updateSummary();window.scrollTo({top:0,behavior:&#x27;instant&#x27;})}document.querySelectorAll(&#x27;[data-tab]&#x27;).forEach(b=&gt;b.onclick=()=&gt;show(b.dataset.tab));document.querySelectorAll(&#x27;[data-go]&#x27;).forEach(b=&gt;b.onclick=()=&gt;show(b.dataset.go));$(&#x27;gameTab&#x27;).hidden=D.n!==3;$(&#x27;projector&#x27;).onclick=()=&gt;{let on=document.body.classList.toggle(&#x27;presentation&#x27;);$(&#x27;projector&#x27;).setAttribute(&#x27;aria-pressed&#x27;,on);$(&#x27;projector&#x27;).textContent=on?&#x27;기본 글씨&#x27;:&#x27;큰 글씨&#x27;};
-let current=0, completed=new Set(), solved=new Set(), cleared=new Set(), drafts={};function updateSummary(){$(&#x27;score&#x27;).textContent=`🏅 ${solved.size*10} / ${D.quiz.length*10}점`;$(&#x27;summary&#x27;).textContent=`실습 완료 표시 ${completed.size}/${D.tasks.length} · 퀴즈 ${solved.size}/${D.quiz.length}`+(D.n===3?` · 던전 ${cleared.size}/3`:&#x27;&#x27;)}
-function saveDraft(){drafts[current]=[$(&#x27;code&#x27;).value,$(&#x27;answers&#x27;).value]}
-function selectTask(i,save=true){if(save)saveDraft();current=i;let t=D.tasks[i];$(&#x27;taskTitle&#x27;).textContent=t[0];$(&#x27;taskDesc&#x27;).textContent=t[1];$(&#x27;code&#x27;).value=(drafts[i]||[t[2],t[3]])[0];$(&#x27;answers&#x27;).value=(drafts[i]||[t[2],t[3]])[1];$(&#x27;hint&#x27;).textContent=t[4];$(&#x27;inputBox&#x27;).hidden=!(D.n===2||D.n===4);$(&#x27;output&#x27;).textContent=&#x27;실행 버튼을 눌러 보세요!&#x27;;$(&#x27;taskCheck&#x27;).hidden=true;$(&#x27;done&#x27;).textContent=completed.has(i)?&#x27;✓ 완료 표시됨&#x27;:&#x27;✓ 미션 완료 표시&#x27;;$(&#x27;nextTask&#x27;).textContent=i===D.tasks.length-1?&#x27;복습 퀴즈 →&#x27;:&#x27;다음 미션 →&#x27;;[...$(&#x27;tasks&#x27;).children].forEach((b,j)=&gt;b.classList.toggle(&#x27;selected&#x27;,j===i));if(D.n===3&amp;&amp;i===2){$(&#x27;taskDesc&#x27;).textContent=t[1]+&#x27; (보물찾기 탭으로 이동하세요.)&#x27;;$(&#x27;run&#x27;).textContent=&#x27;보물찾기 열기 →&#x27;}else $(&#x27;run&#x27;).textContent=&#x27;▶ 실행&#x27;}
-D.tasks.forEach((t,i)=&gt;{let b=el(&#x27;button&#x27;,t[0]);b.onclick=()=&gt;{if(!busy)selectTask(i)};$(&#x27;tasks&#x27;).append(b)});$(&#x27;reset&#x27;).onclick=()=&gt;{if(!busy){delete drafts[current];selectTask(current,false)}};$(&#x27;done&#x27;).onclick=()=&gt;{completed.add(current);$(&#x27;done&#x27;).textContent=&#x27;✓ 완료 표시됨&#x27;;$(&#x27;taskCheck&#x27;).textContent=&#x27;완료 기록! 코드 수정과 실행 결과를 스스로 확인했나요?&#x27;;$(&#x27;taskCheck&#x27;).hidden=false;updateSummary()};$(&#x27;nextTask&#x27;).onclick=()=&gt;{if(!busy){if(current===D.tasks.length-1)show(&#x27;quiz&#x27;);else selectTask(current+1)}};
-function download(name,content){let a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(new Blob([content],{type:&#x27;text/plain;charset=utf-8&#x27;}));a.download=name;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),1000)}$(&#x27;save&#x27;).onclick=()=&gt;download(`python_level${D.n}_mission${current+1}.py`,$(&#x27;code&#x27;).value);$(&#x27;copy&#x27;).onclick=async()=&gt;{try{await navigator.clipboard.writeText($(&#x27;code&#x27;).value);$(&#x27;engine&#x27;).textContent=&#x27;코드 복사 완료!&#x27;}catch(e){$(&#x27;code&#x27;).focus();$(&#x27;code&#x27;).select();$(&#x27;engine&#x27;).textContent=&#x27;Ctrl+C로 복사하세요.&#x27;}}; $(&#x27;record&#x27;).onclick=()=&gt;download(`python_level${D.n}_record.txt`,`${D.title}\n${$(&#x27;summary&#x27;).textContent}\n${$(&#x27;reflection&#x27;).value}`);
-function buildQuiz(){ $(&#x27;questions&#x27;).replaceChildren();D.quiz.forEach(([q,opts,correct,why],i)=&gt;{let box=el(&#x27;div&#x27;,null,&#x27;quiz&#x27;), feedback=el(&#x27;div&#x27;,null,&#x27;feedback&#x27;);feedback.hidden=true;box.append(el(&#x27;h3&#x27;,`${i+1}. ${q}`));opts.forEach((o,j)=&gt;{let b=el(&#x27;button&#x27;,`${j+1}) ${o}`);b.onclick=()=&gt;{if(solved.has(i))return;b.classList.add(j===correct?&#x27;correct&#x27;:&#x27;wrong&#x27;);feedback.hidden=false;feedback.className=&#x27;feedback &#x27;+(j===correct?&#x27;good&#x27;:&#x27;bad&#x27;);feedback.textContent=j===correct?&#x27;정답! +10점 · &#x27;+why:&#x27;다시 도전해 보세요!&#x27;;if(j===correct){solved.add(i);box.querySelectorAll(&#x27;button&#x27;).forEach(x=&gt;x.disabled=true);updateSummary()}};box.append(b)});box.append(feedback);$(&#x27;questions&#x27;).append(box)})} $(&#x27;quizReset&#x27;).onclick=()=&gt;{solved.clear();buildQuiz();updateSummary()};buildQuiz();
-// Python runs in a separate worker; the worker can be terminated on a long-running program.
-const workerSource=`let py; const BASE=&#x27;https://cdn.jsdelivr.net/pyodide/v0.27.7/full/&#x27;;
-self.onmessage=async e=&gt;{let d=e.data;try{if(!py){importScripts(BASE+&#x27;pyodide.js&#x27;);py=await loadPyodide({indexURL:BASE});}self.postMessage({type:&#x27;ready&#x27;});let output=&#x27;&#x27;,actions=[];let add=s=&gt;{if(output.length&lt;16000)output+=s.slice(0,16000-output.length)};py.setStdout({batched:s=&gt;add(s+&#x27;\\n&#x27;)});py.setStderr({batched:s=&gt;add(s+&#x27;\\n&#x27;)});let a=d.answers===&#x27;&#x27;?[]:d.answers.split(/\\r?\\n/),i=0;let g=py.toPy({});let reader=prompt=&gt;{if(i&gt;=a.length)throw new Error(&#x27;입력값이 부족합니다. 입력값 칸을 확인하세요.&#x27;);let val=a[i++];add(String(prompt)+val+&#x27;\\n&#x27;);return val};g.set(&#x27;_lesson_input&#x27;,reader);g.set(&#x27;_lesson_move&#x27;,dir=&gt;{if(actions.length&gt;=100)throw new Error(&#x27;이동 명령은 100번까지만 실행할 수 있어요.&#x27;);actions.push(dir)});let prefix=&#x27;def input(prompt=&quot;&quot;):\\n    return _lesson_input(prompt)\\n&#x27;;if(d.game)prefix+=&#x27;def move(): _lesson_move(&quot;R&quot;)\\ndef up(): _lesson_move(&quot;U&quot;)\\ndef down(): _lesson_move(&quot;D&quot;)\\ndef left(): _lesson_move(&quot;L&quot;)\\n&#x27;;try{py.runPython(prefix,{globals:g});py.runPython(d.code,{globals:g});self.postMessage({type:&#x27;result&#x27;,output,actions});}catch(err){self.postMessage({type:&#x27;result&#x27;,output,actions,error:String(err)});}finally{g.destroy()}}catch(err){self.postMessage({type:&#x27;loaderror&#x27;,error:String(err)})}};`;
-let worker=null,busy=false,timer=null,activeTarget=null;function release(){clearTimeout(timer);busy=false;for(let id of [&#x27;run&#x27;,&#x27;gameRun&#x27;])$(id).disabled=false;for(let id of [&#x27;stop&#x27;,&#x27;gameStop&#x27;])$(id).disabled=true;activeTarget=null}function stop(msg=&#x27;실행을 중지했어요. 코드를 확인하고 다시 실행하세요.&#x27;){if(worker)worker.terminate();worker=null;if(activeTarget)$(activeTarget).textContent=msg;release();$(&#x27;engine&#x27;).textContent=&#x27;다음 실행 때 Python 엔진을 다시 불러옵니다.&#x27;}
-function runPython(code,answers,game=false){if(busy)return;busy=true;activeTarget=game?&#x27;gameOutput&#x27;:&#x27;output&#x27;;let dest=$(activeTarget);dest.textContent=&#x27;Python 실행 준비 중… (처음에는 인터넷 연결이 필요해요)&#x27;;$(&#x27;run&#x27;).disabled=$(&#x27;gameRun&#x27;).disabled=true;$(&#x27;stop&#x27;).disabled=$(&#x27;gameStop&#x27;).disabled=false;try{if(!worker){let url=URL.createObjectURL(new Blob([workerSource],{type:&#x27;text/javascript&#x27;}));worker=new Worker(url);URL.revokeObjectURL(url)}worker.onmessage=async e=&gt;{let m=e.data;if(m.type===&#x27;ready&#x27;){clearTimeout(timer);timer=setTimeout(()=&gt;stop(&#x27;실행 시간이 길어 중지했어요. 반복 횟수와 코드를 확인하세요.&#x27;),5000);$(&#x27;engine&#x27;).textContent=&#x27;Python 엔진 준비 완료 (실제 Python 실행)&#x27;;dest.textContent=&#x27;실행 중…&#x27;;return}if(m.type===&#x27;loaderror&#x27;){stop(&#x27;Python 엔진을 불러오지 못했어요. 인터넷 또는 학교 네트워크 차단 여부를 확인하세요.\n&#x27;+m.error);return}if(m.type===&#x27;result&#x27;){clearTimeout(timer);dest.textContent=(m.output||&#x27;&#x27;)+(m.error?&#x27;\n⚠ 오류를 확인해 보세요.\n&#x27;+m.error:(!m.output&amp;&amp;!game?&#x27;실행 완료 (출력 없음)&#x27;:&#x27;&#x27;));if(game&amp;&amp;!m.error){let w=worker;await animate(m.actions);if(worker!==w)return}release()}};worker.onerror=e=&gt;stop(&#x27;실행 환경 오류: &#x27;+(e.message||&#x27;인터넷 연결을 확인하세요.&#x27;));timer=setTimeout(()=&gt;stop(&#x27;엔진 연결 시간이 초과되었습니다. 인터넷 연결을 확인한 후 다시 실행하세요.&#x27;),90000);worker.postMessage({code,answers,game})}catch(e){stop(&#x27;실행 환경을 열 수 없습니다: &#x27;+e.message)}}
-$(&#x27;run&#x27;).onclick=()=&gt;D.n===3&amp;&amp;current===2?show(&#x27;game&#x27;):runPython($(&#x27;code&#x27;).value,$(&#x27;answers&#x27;).value);$(&#x27;stop&#x27;).onclick=()=&gt;stop();$(&#x27;gameStop&#x27;).onclick=()=&gt;stop();for(let id of [&#x27;code&#x27;,&#x27;gameCode&#x27;])$(id).addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Tab&#x27;&amp;&amp;!e.shiftKey){e.preventDefault();e.target.setRangeText(&#x27;    &#x27;,e.target.selectionStart,e.target.selectionEnd,&#x27;end&#x27;)}else if(e.key===&#x27;Escape&#x27;){e.target.blur()}});selectTask(0,false);updateSummary();
-// Instant concept demos (visual simulations, separate from the real Python runner).
-let demo=$(&#x27;demo&#x27;);demo.append(el(&#x27;h3&#x27;,&#x27;먼저 체험해 보기 · 개념 시뮬레이션&#x27;));let controls=el(&#x27;div&#x27;,null,&#x27;buttons&#x27;), view=el(&#x27;pre&#x27;,&#x27;&#x27;);demo.append(controls,view);function field(type,value,placeholder){let x=el(&#x27;input&#x27;);x.type=type;x.value=value;x.placeholder=placeholder;controls.append(x);return x}function demoButton(t,fn){let b=el(&#x27;button&#x27;,t,&#x27;primary&#x27;);b.onclick=fn;controls.append(b)}
-if(D.n===1){let eye=&#x27;O O&#x27;,mouth=&#x27;___&#x27;,name=field(&#x27;text&#x27;,&#x27;코딩봇&#x27;,&#x27;캐릭터 이름&#x27;);function draw(){view.textContent=`+-------+\n|  ${eye}  |\n|  ${mouth}  |\n+-------+\n안녕! 나는 ${name.value}!`}name.oninput=draw;demoButton(&#x27;눈 바꾸기&#x27;,()=&gt;{eye=eye===&#x27;O O&#x27;?&#x27;^ ^&#x27;:&#x27;O O&#x27;;draw()});demoButton(&#x27;입 바꾸기&#x27;,()=&gt;{mouth=mouth===&#x27;___&#x27;?&#x27; U &#x27;:&#x27;___&#x27;;draw()});draw()}
-if(D.n===2){let name=field(&#x27;text&#x27;,&#x27;코딩왕&#x27;,&#x27;별명&#x27;),age=field(&#x27;number&#x27;,&#x27;12&#x27;,&#x27;가상의 나이&#x27;);age.min=0;age.max=120;demoButton(&#x27;미래 나이 확인&#x27;,()=&gt;{let n=Number(age.value);view.textContent=age.value!==&#x27;&#x27;&amp;&amp;Number.isInteger(n)&amp;&amp;n&gt;=0&amp;&amp;n&lt;=120?`${name.value} 반가워!\n10년 후에는 ${n+10}살!\n20년 후에는 ${n+20}살!`:&#x27;0~120 사이의 정수를 입력하세요.&#x27;});view.textContent=&#x27;별명과 가상 나이를 바꿔 보세요.&#x27;}
-if(D.n===3){let r=field(&#x27;range&#x27;,&#x27;5&#x27;,&#x27;반복 횟수&#x27;);r.min=1;r.max=10;let draw=()=&gt;{view.textContent=`for i in range(${r.value}):\n    print(&quot;★&quot;)\n\n결과: ${&#x27;★ &#x27;.repeat(Number(r.value))}\n총 ${r.value}번 반복`};r.oninput=draw;draw()}
-if(D.n===4){let p=field(&#x27;text&#x27;,&#x27;&#x27;,&#x27;암호 입력&#x27;);demoButton(&#x27;보물상자 열기&#x27;,()=&gt;{view.textContent=p.value===&#x27;1234&#x27;?&#x27;🏆 성공! 보물상자가 열렸어요!&#x27;:&#x27;🔒 암호가 틀렸어요. 다시 도전!&#x27;});view.textContent=&#x27;🔒 힌트: 암호는 1234&#x27;;p.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Enter&#x27;)controls.querySelector(&#x27;button&#x27;).click()})}
-const stages=[{start:[1,1],goal:[4,1],walls:[],desc:&#x27;1탄 · 오른쪽으로 3칸 이동하기&#x27;,hint:&#x27;range(3)과 move()를 사용해요.&#x27;,code:&#x27;for i in range(2):\n    move()&#x27;},{start:[0,2],goal:[4,0],walls:[[4,1],[3,2],[1,0]],desc:&#x27;2탄 · 오른쪽 2칸, 위 2칸, 오른쪽 2칸&#x27;,hint:&#x27;move() 2번, up() 2번, move() 2번을 반복문으로 표현해요.&#x27;,code:&#x27;for i in range(2):\n    move()\n# 위로 이동하는 코드를 추가하세요.&#x27;},{start:[0,2],goal:[6,0],walls:[[2,2],[3,2],[4,2],[0,0],[4,0]],desc:&#x27;3탄 · 벽을 피해 나만의 길 설계하기&#x27;,hint:&#x27;오른쪽 1칸 → 위 1칸 → 오른쪽 5칸 → 위 1칸 경로가 가능해요.&#x27;,code:&#x27;move()\nup()\n# 보물까지 가는 코드를 추가하세요.&#x27;}];let stage=0,pos=[1,1],trail=new Set();function drawMap(){let s=stages[stage];$(&#x27;map&#x27;).replaceChildren();for(let y=0;y&lt;3;y++)for(let x=0;x&lt;7;x++){let key=x+&#x27;,&#x27;+y,wall=s.walls.some(([a,b])=&gt;a===x&amp;&amp;b===y);let c=el(&#x27;div&#x27;,pos[0]===x&amp;&amp;pos[1]===y?&#x27;🤖&#x27;:s.goal[0]===x&amp;&amp;s.goal[1]===y?&#x27;🏆&#x27;:wall?&#x27;🧱&#x27;:&#x27;&#x27;,&#x27;cell&#x27;+(wall?&#x27; wall&#x27;:trail.has(key)?&#x27; trail&#x27;:&#x27;&#x27;));$(&#x27;map&#x27;).append(c)}}function loadStage(i){if(busy)return;stage=i;let s=stages[i];pos=s.start.slice();trail=new Set([pos.join(&#x27;,&#x27;)]);$(&#x27;gameCode&#x27;).value=s.code;$(&#x27;stageDesc&#x27;).textContent=s.desc;$(&#x27;stageHint&#x27;).textContent=s.hint;$(&#x27;gameOutput&#x27;).textContent=&#x27;코드를 수정한 뒤 실행하세요.&#x27;;[...$(&#x27;stages&#x27;).children].forEach((b,j)=&gt;b.classList.toggle(&#x27;primary&#x27;,j===i));drawMap()}async function animate(actions){let s=stages[stage],w=worker;pos=s.start.slice();trail=new Set([pos.join(&#x27;,&#x27;)]);drawMap();let fail=&#x27;&#x27;;for(let a of actions){if(w!==worker)return;let dx=a===&#x27;R&#x27;?1:a===&#x27;L&#x27;?-1:0,dy=a===&#x27;D&#x27;?1:a===&#x27;U&#x27;?-1:0,x=pos[0]+dx,y=pos[1]+dy;if(x&lt;0||x&gt;=7||y&lt;0||y&gt;=3||s.walls.some(([u,v])=&gt;u===x&amp;&amp;v===y)){fail=&#x27;벽 또는 지도 끝에 부딪혔어요!&#x27;;break}pos=[x,y];trail.add(pos.join(&#x27;,&#x27;));drawMap();await new Promise(r=&gt;setTimeout(r,220))}if(w!==worker)return;let win=!fail&amp;&amp;pos[0]===s.goal[0]&amp;&amp;pos[1]===s.goal[1];if(win){cleared.add(stage);updateSummary()}$(&#x27;gameOutput&#x27;).textContent+=(win?&#x27;\n🎉 보물찾기 성공!&#x27;:`\n${fail||&#x27;아직 보물에 도착하지 않았어요. 코드를 수정하세요.&#x27;}`)+`\n실행한 이동 명령: ${actions.length}개`}
-stages.forEach((s,i)=&gt;{let b=el(&#x27;button&#x27;,`${i+1}탄`);b.onclick=()=&gt;loadStage(i);$(&#x27;stages&#x27;).append(b)});loadStage(0);$(&#x27;gameReset&#x27;).onclick=()=&gt;loadStage(stage);$(&#x27;gameRun&#x27;).onclick=()=&gt;runPython($(&#x27;gameCode&#x27;).value,&#x27;&#x27;,true);
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
-<iframe id="lesson-2" title="2차시 입력과 출력 · 대화형 로봇" role="tabpanel" aria-labelledby="tab-2" allow="clipboard-write" hidden srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;삼육초 파이썬 2차시&lt;/title&gt;&lt;style&gt;
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17233a;font:18px/1.6 &#x27;Malgun Gothic&#x27;,&#x27;Apple SD Gothic Neo&#x27;,system-ui,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 17px;font-weight:700;background:#e8edf4;color:#1b2840}button:hover{filter:brightness(.95)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1b83ff;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}header{background:#14243b;color:white;padding:32px max(20px,calc((100vw - 1180px)/2));border-bottom:6px solid var(--accent)}header small{color:#b5d3e2;font-weight:700;letter-spacing:1px}h1{font-size:clamp(29px,4vw,46px);line-height:1.2;margin:10px 0}h2{font-size:clamp(24px,3vw,32px);margin:0 0 14px}h3{font-size:22px;margin:12px 0}p{margin:8px 0 15px}main{max-width:1180px;margin:auto;padding:20px}nav{position:sticky;top:0;z-index:5;background:#f1f5f9;padding:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav button.active,.primary{background:var(--accent);color:white}.score{margin-left:auto;background:#fff;border:1px solid #c8d3e1;border-radius:12px;padding:8px 13px;font-weight:bold}.panel{display:none;background:white;border:1px solid #d9e2ec;border-radius:18px;padding:clamp(16px,3vw,30px);box-shadow:0 4px 16px #182c4510;margin-bottom:20px}.panel.active{display:block}.hero{background:var(--pale);padding:20px;border-radius:14px;margin:15px 0;font-size:23px;font-weight:bold}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.mini{border:1px solid #dae2ea;border-radius:12px;padding:14px;background:#fafbfe}.mini strong{display:block;color:var(--accent);font-size:22px}.blocks{padding:15px;background:#f5f7fa;border-radius:12px;min-height:130px}.block{background:#327cb7;color:white;font-weight:bold;border-radius:7px;padding:9px 15px;margin:4px 0;box-shadow:inset 0 -3px #0002;width:fit-content}.block.control{background:#bd7115}.block.inside{margin-left:30px}.block.var{background:#ac6323}pre,textarea.code{white-space:pre-wrap;overflow-wrap:anywhere;background:#14243b;color:#d6fce6;font:clamp(17px,2vw,22px)/1.55 Consolas,&#x27;D2Coding&#x27;,&#x27;Courier New&#x27;,monospace;border-radius:12px;padding:17px;margin:0;tab-size:4}textarea{width:100%;border:1px solid #aab8c9;border-radius:10px;padding:12px;resize:vertical}textarea.code{min-height:250px;white-space:pre;overflow:auto}label{display:block;font-weight:700;margin:10px 0 5px}.tip{background:#fff7df;border-left:5px solid #d99a22;padding:12px 16px;border-radius:8px;margin:15px 0}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tasks button.selected{background:var(--accent);color:white}.output{min-height:170px;max-height:340px;overflow:auto;background:#0c1a27;color:#b8f5cc}.status{font-size:15px;color:#526278}.feedback{padding:10px 14px;border-radius:9px;background:#e8f0fa;margin-top:9px}.good{background:#e0f5e7;color:#185d38}.bad{background:#fff0eb;color:#943b2a}.quiz{padding:16px 0;border-bottom:1px solid #e0e6ed}.quiz button{display:block;margin:7px 0;text-align:left;width:100%;font-weight:500}.quiz button.correct{background:#d8f5e3;color:#175d36}.quiz button.wrong{background:#ffe0d7;color:#87311c}.gridmap{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:#17263b;padding:9px;border-radius:12px;max-width:600px;margin:15px auto}.cell{aspect-ratio:1;background:#dce5ed;border-radius:5px;display:grid;place-items:center;font-size:clamp(18px,4vw,36px);line-height:1}.cell.wall{background:#45556c}.cell.trail{background:#ace4d4}.demo{padding:16px;border:2px solid var(--accent);border-radius:14px;margin:18px 0}.demo input{max-width:100%;padding:9px;border:1px solid #aab8c9;border-radius:8px}.demo pre{margin-top:10px}.foot{font-size:14px;color:#607086;text-align:center;padding:10px 0 35px}.presentation{font-size:22px}.presentation main{max-width:1450px}.presentation .panel{padding:35px}.presentation pre,.presentation textarea.code{font-size:26px}.presentation h2{font-size:37px}@media(max-width:760px){.cols,.cards{grid-template-columns:1fr}nav{position:static}.score{margin-left:0}.panel{padding:14px}header{padding:22px}main{padding:12px}}@media print{nav,.buttons,button{display:none!important}.panel{display:block!important;break-inside:avoid}.output{min-height:60px}}
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;small&gt;동해삼육초등학교 · PYTHON ADVENTURE · LEVEL 2 / 4&lt;/small&gt;&lt;h1 id=&quot;title&quot;&gt;&lt;/h1&gt;&lt;div id=&quot;subtitle&quot;&gt;&lt;/div&gt;&lt;/header&gt;&lt;main&gt;&lt;nav id=&quot;nav&quot;&gt;&lt;button data-tab=&quot;intro&quot; class=&quot;active&quot;&gt;1. 개념 탐험&lt;/button&gt;&lt;button data-tab=&quot;practice&quot;&gt;2. 코드 실습&lt;/button&gt;&lt;button data-tab=&quot;game&quot; id=&quot;gameTab&quot; hidden&gt;3. 보물찾기&lt;/button&gt;&lt;button data-tab=&quot;quiz&quot;&gt;복습 퀴즈&lt;/button&gt;&lt;button data-tab=&quot;finish&quot;&gt;마무리&lt;/button&gt;&lt;button id=&quot;projector&quot; aria-pressed=&quot;false&quot;&gt;큰 글씨&lt;/button&gt;&lt;span class=&quot;score&quot; id=&quot;score&quot;&gt;🏅 0 / 0점&lt;/span&gt;&lt;/nav&gt;
-&lt;section class=&quot;panel active&quot; id=&quot;intro&quot;&gt;&lt;h2&gt;오늘의 미션&lt;/h2&gt;&lt;div class=&quot;hero&quot; id=&quot;question&quot;&gt;&lt;/div&gt;&lt;p id=&quot;goal&quot;&gt;&lt;/p&gt;&lt;p id=&quot;introText&quot;&gt;&lt;/p&gt;&lt;div class=&quot;cols&quot;&gt;&lt;div&gt;&lt;h3&gt;블록코딩 (개념 그림)&lt;/h3&gt;&lt;div class=&quot;blocks&quot; id=&quot;blocks&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;h3&gt;파이썬 코드&lt;/h3&gt;&lt;pre id=&quot;compare&quot;&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;cards&quot; id=&quot;concepts&quot;&gt;&lt;/div&gt;&lt;div class=&quot;tip&quot; id=&quot;tip&quot;&gt;&lt;/div&gt;&lt;div id=&quot;demo&quot; class=&quot;demo&quot;&gt;&lt;/div&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button class=&quot;primary&quot; data-go=&quot;practice&quot;&gt;코드 실습 시작 →&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;panel&quot; id=&quot;practice&quot;&gt;&lt;h2&gt;직접 코딩하고 실행해 보자!&lt;/h2&gt;&lt;p&gt;미션 선택 → 결과 예상 → 코드 수정 → 실행 → 결과 확인&lt;/p&gt;&lt;div class=&quot;buttons tasks&quot; id=&quot;tasks&quot;&gt;&lt;/div&gt;&lt;h3 id=&quot;taskTitle&quot;&gt;&lt;/h3&gt;&lt;p id=&quot;taskDesc&quot;&gt;&lt;/p&gt;&lt;div class=&quot;cols&quot;&gt;&lt;div&gt;&lt;label for=&quot;code&quot;&gt;파이썬 코드 (직접 수정)&lt;/label&gt;&lt;textarea id=&quot;code&quot; class=&quot;code&quot; spellcheck=&quot;false&quot; autocapitalize=&quot;off&quot; autocomplete=&quot;off&quot;&gt;&lt;/textarea&gt;&lt;div id=&quot;inputBox&quot;&gt;&lt;label for=&quot;answers&quot;&gt;입력값 (질문 순서대로 한 줄에 하나)&lt;/label&gt;&lt;textarea id=&quot;answers&quot; rows=&quot;3&quot; spellcheck=&quot;false&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button id=&quot;run&quot; class=&quot;primary&quot;&gt;▶ 실행&lt;/button&gt;&lt;button id=&quot;stop&quot; disabled&gt;■ 중지&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;예제 복원&lt;/button&gt;&lt;button id=&quot;copy&quot;&gt;코드 복사&lt;/button&gt;&lt;button id=&quot;save&quot;&gt;.py 저장&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;status&quot; id=&quot;engine&quot;&gt;첫 실행 시 인터넷에서 Python 엔진을 불러옵니다.&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;실행 결과&lt;/label&gt;&lt;pre class=&quot;output&quot; id=&quot;output&quot; aria-live=&quot;polite&quot;&gt;실행 버튼을 눌러 보세요!&lt;/pre&gt;&lt;details class=&quot;tip&quot;&gt;&lt;summary&gt;힌트 보기&lt;/summary&gt;&lt;p id=&quot;hint&quot;&gt;&lt;/p&gt;&lt;/details&gt;&lt;div id=&quot;taskCheck&quot; class=&quot;feedback&quot; hidden&gt;&lt;/div&gt;&lt;button id=&quot;done&quot;&gt;✓ 미션 완료 표시&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button class=&quot;primary&quot; id=&quot;nextTask&quot;&gt;다음 미션 →&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;panel&quot; id=&quot;game&quot;&gt;&lt;h2&gt;보물찾기 던전&lt;/h2&gt;&lt;p&gt;🤖 로봇을 🏆 보물까지 이동시키세요. 벽을 피하고 반복 횟수를 바꾸어 보세요.&lt;/p&gt;&lt;div id=&quot;stages&quot; class=&quot;buttons&quot;&gt;&lt;/div&gt;&lt;div class=&quot;cols&quot;&gt;&lt;div&gt;&lt;div id=&quot;map&quot; class=&quot;gridmap&quot; role=&quot;img&quot; aria-label=&quot;보물찾기 지도&quot;&gt;&lt;/div&gt;&lt;p id=&quot;stageDesc&quot;&gt;&lt;/p&gt;&lt;p class=&quot;status&quot;&gt;move(): 오른쪽 · up(): 위 · down(): 아래 · left(): 왼쪽 (이 교안의 게임 전용 명령)&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;gameCode&quot;&gt;보물찾기 코드&lt;/label&gt;&lt;textarea class=&quot;code&quot; id=&quot;gameCode&quot; spellcheck=&quot;false&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button id=&quot;gameRun&quot; class=&quot;primary&quot;&gt;▶ 로봇 이동&lt;/button&gt;&lt;button id=&quot;gameStop&quot; disabled&gt;■ 중지&lt;/button&gt;&lt;button id=&quot;gameReset&quot;&gt;다시 시작&lt;/button&gt;&lt;/div&gt;&lt;pre class=&quot;output&quot; id=&quot;gameOutput&quot; aria-live=&quot;polite&quot;&gt;코드를 실행해 보세요!&lt;/pre&gt;&lt;details class=&quot;tip&quot;&gt;&lt;summary&gt;힌트&lt;/summary&gt;&lt;p id=&quot;stageHint&quot;&gt;&lt;/p&gt;&lt;/details&gt;&lt;/div&gt;&lt;/div&gt;&lt;button data-go=&quot;quiz&quot; class=&quot;primary&quot;&gt;복습 퀴즈 →&lt;/button&gt;&lt;/section&gt;
-&lt;section class=&quot;panel&quot; id=&quot;quiz&quot;&gt;&lt;h2&gt;버그 헌터 · 복습 퀴즈&lt;/h2&gt;&lt;p&gt;정답을 고르면 10점! 틀려도 다시 도전할 수 있어요. 같은 문제는 한 번만 점수를 얻어요.&lt;/p&gt;&lt;div id=&quot;questions&quot;&gt;&lt;/div&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button id=&quot;quizReset&quot;&gt;퀴즈 다시 시작&lt;/button&gt;&lt;button data-go=&quot;finish&quot; class=&quot;primary&quot;&gt;마무리 →&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section class=&quot;panel&quot; id=&quot;finish&quot;&gt;&lt;h2&gt;오늘의 개발자 기록&lt;/h2&gt;&lt;div id=&quot;summary&quot; class=&quot;hero&quot;&gt;&lt;/div&gt;&lt;h3&gt;오늘 배운 것을 친구에게 설명해요.&lt;/h3&gt;&lt;p id=&quot;exit&quot;&gt;&lt;/p&gt;&lt;label for=&quot;reflection&quot;&gt;내가 수정한 것 / 어려웠던 것 / 다음에 만들고 싶은 것&lt;/label&gt;&lt;textarea id=&quot;reflection&quot; rows=&quot;4&quot; placeholder=&quot;한 문장만 써도 좋아요!&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;buttons&quot;&gt;&lt;button id=&quot;record&quot; class=&quot;primary&quot;&gt;나의 활동 기록 저장 (.txt)&lt;/button&gt;&lt;button data-go=&quot;intro&quot;&gt;처음으로&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;div class=&quot;foot&quot;&gt;동해삼육초등학교 · 파이썬 맛보기 통합 교안 · ver0.2&lt;br&gt;퀴즈 점수는 현재 브라우저 탭에서만 관리됩니다. 학생 데이터 수집 서버는 없습니다.&lt;/div&gt;&lt;/main&gt;
-&lt;script&gt;
-const D={&quot;n&quot;: 2, &quot;title&quot;: &quot;나만의 대화형 로봇 만들기&quot;, &quot;sub&quot;: &quot;컴퓨터의 귀와 입, 기억 상자&quot;, &quot;tag&quot;: &quot;입력 · 변수 · 출력&quot;, &quot;color&quot;: &quot;#4c65bd&quot;, &quot;pale&quot;: &quot;#edf0ff&quot;, &quot;icon&quot;: &quot;💬&quot;, &quot;goal&quot;: &quot;컴퓨터가 질문하고, 내가 입력한 내용을 기억해 대답하도록 만들 수 있어요.&quot;, &quot;question&quot;: &quot;컴퓨터가 내 별명을 기억해서 인사할 수 있을까요?&quot;, &quot;intro&quot;: &quot;지난 시간에는 컴퓨터가 말하기만 했어요. 오늘은 내가 입력한 내용을 기억하고 대답하게 만들어요.&quot;, &quot;blocks&quot;: [&quot;별명을 묻고 기다리기&quot;, &quot;별명을 name에 저장하기&quot;, &quot;안녕! + name 출력하기&quot;], &quot;compare&quot;: &quot;name = input(\&quot;별명은?\&quot;)\nprint(\&quot;안녕!\&quot;, name)&quot;, &quot;concept&quot;: [[&quot;input()&quot;, &quot;키보드로 입력한 글자를 받아요.&quot;], [&quot;변수 name&quot;, &quot;입력한 값을 기억하는 이름표예요.&quot;], [&quot;int()&quot;, &quot;숫자 모양의 글자를 정수로 바꿔요. (도전)&quot;]], &quot;tip&quot;: &quot;입력값 칸에 답을 한 줄에 하나씩 적고 실행해요. 별명만 사용하고 실제 개인정보는 입력하지 않아요.&quot;, &quot;tasks&quot;: [[&quot;기본 1 · 인사 로봇&quot;, &quot;별명을 바꿔 실행하고 인사말도 수정하세요.&quot;, &quot;name = input(\&quot;별명은? \&quot;)\nprint(\&quot;안녕!\&quot;, name)\nprint(\&quot;만나서 반가워!\&quot;)&quot;, &quot;코딩왕&quot;, &quot;입력값 칸에는 별명을 한 줄 적어요.&quot;], [&quot;기본 2 · 취미 로봇&quot;, &quot;두 가지 질문에 답하고 로봇의 대답을 바꿔요.&quot;, &quot;name = input(\&quot;별명은? \&quot;)\nhobby = input(\&quot;좋아하는 취미는? \&quot;)\nprint(name, \&quot;반가워!\&quot;)\nprint(hobby, \&quot;정말 재미있겠다!\&quot;)&quot;, &quot;코딩왕\n축구&quot;, &quot;답을 질문 순서대로 한 줄씩 넣어요.&quot;], [&quot;도전 · 미래 나이 계산기&quot;, &quot;가상의 나이를 입력하고 10년 후와 20년 후를 계산해요.&quot;, &quot;name = input(\&quot;별명은? \&quot;)\nage = int(input(\&quot;몇 살이라고 상상할까? \&quot;))\nprint(name, \&quot;반가워!\&quot;)\nprint(\&quot;10년 후에는\&quot;, age + 10, \&quot;살!\&quot;)\nprint(\&quot;20년 후에는\&quot;, age + 20, \&quot;살!\&quot;)&quot;, &quot;코딩왕\n12&quot;, &quot;나이는 12처럼 정수로 입력하세요.&quot;], [&quot;버그 헌팅&quot;, &quot;name과 Name은 서로 달라요. 고쳐 보세요.&quot;, &quot;name = input(\&quot;별명은? \&quot;)\nprint(\&quot;안녕!\&quot;, Name)&quot;, &quot;코딩왕&quot;, &quot;대문자 N을 소문자 n으로 바꿔요.&quot;]], &quot;quiz&quot;: [[&quot;컴퓨터의 귀처럼 입력을 받는 명령은?&quot;, [&quot;print()&quot;, &quot;input()&quot;, &quot;range()&quot;], 1, &quot;input()이 입력을 받아요.&quot;], [&quot;name = input(\&quot;별명?\&quot;)에서 name은?&quot;, [&quot;변수 이름&quot;, &quot;출력 명령&quot;, &quot;반복 횟수&quot;], 0, &quot;입력한 값을 기억하는 변수예요.&quot;], [&quot;input()으로 입력한 12에 10을 더하려면?&quot;, [&quot;그대로 더하기&quot;, &quot;print만 쓰기&quot;, &quot;int()로 바꾸고 더하기&quot;], 2, &quot;input()의 결과는 문자열이므로 숫자 계산에는 변환이 필요해요.&quot;], [&quot;name에 코딩왕이 저장되었을 때 print(name)의 결과는?&quot;, [&quot;name&quot;, &quot;코딩왕&quot;, &quot;오류&quot;], 1, &quot;변수 이름 대신 기억한 값이 나와요.&quot;]], &quot;exit&quot;: &quot;로봇의 질문과 대답을 한 가지씩 직접 바꿔 친구와 실행해요.&quot;};
-const $=s=&gt;document.getElementById(s);const el=(tag,text,cls)=&gt;{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};document.documentElement.style.setProperty(&#x27;--accent&#x27;,D.color);document.documentElement.style.setProperty(&#x27;--pale&#x27;,D.pale);
-$(&#x27;title&#x27;).textContent=D.icon+&#x27; &#x27;+D.title;$(&#x27;subtitle&#x27;).textContent=D.sub+&#x27;  |  &#x27;+D.tag;$(&#x27;question&#x27;).textContent=D.question;$(&#x27;goal&#x27;).textContent=&#x27;학습 목표: &#x27;+D.goal;$(&#x27;introText&#x27;).textContent=D.intro;$(&#x27;compare&#x27;).textContent=D.compare;$(&#x27;tip&#x27;).textContent=&#x27;💡 &#x27;+D.tip;$(&#x27;exit&#x27;).textContent=D.exit;
-D.blocks.forEach((b,i)=&gt;{let c=&#x27;block&#x27;;if(D.n===3&amp;&amp;i===0||D.n===4&amp;&amp;(i===0||i===2))c+=&#x27; control&#x27;;if(b.startsWith(&#x27;　&#x27;))c+=&#x27; inside&#x27;;if(D.n===2&amp;&amp;i===1)c+=&#x27; var&#x27;;$(&#x27;blocks&#x27;).append(el(&#x27;div&#x27;,b.trim(),c))});D.concept.forEach(([a,b])=&gt;{let c=el(&#x27;div&#x27;,null,&#x27;mini&#x27;);c.append(el(&#x27;strong&#x27;,a),el(&#x27;div&#x27;,b));$(&#x27;concepts&#x27;).append(c)});
-const tabs=[&#x27;intro&#x27;,&#x27;practice&#x27;,&#x27;game&#x27;,&#x27;quiz&#x27;,&#x27;finish&#x27;];function show(t){if(t===&#x27;game&#x27;&amp;&amp;D.n!==3)return;tabs.forEach(k=&gt;$(k).classList.toggle(&#x27;active&#x27;,k===t));document.querySelectorAll(&#x27;[data-tab]&#x27;).forEach(b=&gt;b.classList.toggle(&#x27;active&#x27;,b.dataset.tab===t));if(t===&#x27;finish&#x27;)updateSummary();window.scrollTo({top:0,behavior:&#x27;instant&#x27;})}document.querySelectorAll(&#x27;[data-tab]&#x27;).forEach(b=&gt;b.onclick=()=&gt;show(b.dataset.tab));document.querySelectorAll(&#x27;[data-go]&#x27;).forEach(b=&gt;b.onclick=()=&gt;show(b.dataset.go));$(&#x27;gameTab&#x27;).hidden=D.n!==3;$(&#x27;projector&#x27;).onclick=()=&gt;{let on=document.body.classList.toggle(&#x27;presentation&#x27;);$(&#x27;projector&#x27;).setAttribute(&#x27;aria-pressed&#x27;,on);$(&#x27;projector&#x27;).textContent=on?&#x27;기본 글씨&#x27;:&#x27;큰 글씨&#x27;};
-let current=0, completed=new Set(), solved=new Set(), cleared=new Set(), drafts={};function updateSummary(){$(&#x27;score&#x27;).textContent=`🏅 ${solved.size*10} / ${D.quiz.length*10}점`;$(&#x27;summary&#x27;).textContent=`실습 완료 표시 ${completed.size}/${D.tasks.length} · 퀴즈 ${solved.size}/${D.quiz.length}`+(D.n===3?` · 던전 ${cleared.size}/3`:&#x27;&#x27;)}
-function saveDraft(){drafts[current]=[$(&#x27;code&#x27;).value,$(&#x27;answers&#x27;).value]}
-function selectTask(i,save=true){if(save)saveDraft();current=i;let t=D.tasks[i];$(&#x27;taskTitle&#x27;).textContent=t[0];$(&#x27;taskDesc&#x27;).textContent=t[1];$(&#x27;code&#x27;).value=(drafts[i]||[t[2],t[3]])[0];$(&#x27;answers&#x27;).value=(drafts[i]||[t[2],t[3]])[1];$(&#x27;hint&#x27;).textContent=t[4];$(&#x27;inputBox&#x27;).hidden=!(D.n===2||D.n===4);$(&#x27;output&#x27;).textContent=&#x27;실행 버튼을 눌러 보세요!&#x27;;$(&#x27;taskCheck&#x27;).hidden=true;$(&#x27;done&#x27;).textContent=completed.has(i)?&#x27;✓ 완료 표시됨&#x27;:&#x27;✓ 미션 완료 표시&#x27;;$(&#x27;nextTask&#x27;).textContent=i===D.tasks.length-1?&#x27;복습 퀴즈 →&#x27;:&#x27;다음 미션 →&#x27;;[...$(&#x27;tasks&#x27;).children].forEach((b,j)=&gt;b.classList.toggle(&#x27;selected&#x27;,j===i));if(D.n===3&amp;&amp;i===2){$(&#x27;taskDesc&#x27;).textContent=t[1]+&#x27; (보물찾기 탭으로 이동하세요.)&#x27;;$(&#x27;run&#x27;).textContent=&#x27;보물찾기 열기 →&#x27;}else $(&#x27;run&#x27;).textContent=&#x27;▶ 실행&#x27;}
-D.tasks.forEach((t,i)=&gt;{let b=el(&#x27;button&#x27;,t[0]);b.onclick=()=&gt;{if(!busy)selectTask(i)};$(&#x27;tasks&#x27;).append(b)});$(&#x27;reset&#x27;).onclick=()=&gt;{if(!busy){delete drafts[current];selectTask(current,false)}};$(&#x27;done&#x27;).onclick=()=&gt;{completed.add(current);$(&#x27;done&#x27;).textContent=&#x27;✓ 완료 표시됨&#x27;;$(&#x27;taskCheck&#x27;).textContent=&#x27;완료 기록! 코드 수정과 실행 결과를 스스로 확인했나요?&#x27;;$(&#x27;taskCheck&#x27;).hidden=false;updateSummary()};$(&#x27;nextTask&#x27;).onclick=()=&gt;{if(!busy){if(current===D.tasks.length-1)show(&#x27;quiz&#x27;);else selectTask(current+1)}};
-function download(name,content){let a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(new Blob([content],{type:&#x27;text/plain;charset=utf-8&#x27;}));a.download=name;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),1000)}$(&#x27;save&#x27;).onclick=()=&gt;download(`python_level${D.n}_mission${current+1}.py`,$(&#x27;code&#x27;).value);$(&#x27;copy&#x27;).onclick=async()=&gt;{try{await navigator.clipboard.writeText($(&#x27;code&#x27;).value);$(&#x27;engine&#x27;).textContent=&#x27;코드 복사 완료!&#x27;}catch(e){$(&#x27;code&#x27;).focus();$(&#x27;code&#x27;).select();$(&#x27;engine&#x27;).textContent=&#x27;Ctrl+C로 복사하세요.&#x27;}}; $(&#x27;record&#x27;).onclick=()=&gt;download(`python_level${D.n}_record.txt`,`${D.title}\n${$(&#x27;summary&#x27;).textContent}\n${$(&#x27;reflection&#x27;).value}`);
-function buildQuiz(){ $(&#x27;questions&#x27;).replaceChildren();D.quiz.forEach(([q,opts,correct,why],i)=&gt;{let box=el(&#x27;div&#x27;,null,&#x27;quiz&#x27;), feedback=el(&#x27;div&#x27;,null,&#x27;feedback&#x27;);feedback.hidden=true;box.append(el(&#x27;h3&#x27;,`${i+1}. ${q}`));opts.forEach((o,j)=&gt;{let b=el(&#x27;button&#x27;,`${j+1}) ${o}`);b.onclick=()=&gt;{if(solved.has(i))return;b.classList.add(j===correct?&#x27;correct&#x27;:&#x27;wrong&#x27;);feedback.hidden=false;feedback.className=&#x27;feedback &#x27;+(j===correct?&#x27;good&#x27;:&#x27;bad&#x27;);feedback.textContent=j===correct?&#x27;정답! +10점 · &#x27;+why:&#x27;다시 도전해 보세요!&#x27;;if(j===correct){solved.add(i);box.querySelectorAll(&#x27;button&#x27;).forEach(x=&gt;x.disabled=true);updateSummary()}};box.append(b)});box.append(feedback);$(&#x27;questions&#x27;).append(box)})} $(&#x27;quizReset&#x27;).onclick=()=&gt;{solved.clear();buildQuiz();updateSummary()};buildQuiz();
-// Python runs in a separate worker; the worker can be terminated on a long-running program.
-const workerSource=`let py; const BASE=&#x27;https://cdn.jsdelivr.net/pyodide/v0.27.7/full/&#x27;;
-self.onmessage=async e=&gt;{let d=e.data;try{if(!py){importScripts(BASE+&#x27;pyodide.js&#x27;);py=await loadPyodide({indexURL:BASE});}self.postMessage({type:&#x27;ready&#x27;});let output=&#x27;&#x27;,actions=[];let add=s=&gt;{if(output.length&lt;16000)output+=s.slice(0,16000-output.length)};py.setStdout({batched:s=&gt;add(s+&#x27;\\n&#x27;)});py.setStderr({batched:s=&gt;add(s+&#x27;\\n&#x27;)});let a=d.answers===&#x27;&#x27;?[]:d.answers.split(/\\r?\\n/),i=0;let g=py.toPy({});let reader=prompt=&gt;{if(i&gt;=a.length)throw new Error(&#x27;입력값이 부족합니다. 입력값 칸을 확인하세요.&#x27;);let val=a[i++];add(String(prompt)+val+&#x27;\\n&#x27;);return val};g.set(&#x27;_lesson_input&#x27;,reader);g.set(&#x27;_lesson_move&#x27;,dir=&gt;{if(actions.length&gt;=100)throw new Error(&#x27;이동 명령은 100번까지만 실행할 수 있어요.&#x27;);actions.push(dir)});let prefix=&#x27;def input(prompt=&quot;&quot;):\\n    return _lesson_input(prompt)\\n&#x27;;if(d.game)prefix+=&#x27;def move(): _lesson_move(&quot;R&quot;)\\ndef up(): _lesson_move(&quot;U&quot;)\\ndef down(): _lesson_move(&quot;D&quot;)\\ndef left(): _lesson_move(&quot;L&quot;)\\n&#x27;;try{py.runPython(prefix,{globals:g});py.runPython(d.code,{globals:g});self.postMessage({type:&#x27;result&#x27;,output,actions});}catch(err){self.postMessage({type:&#x27;result&#x27;,output,actions,error:String(err)});}finally{g.destroy()}}catch(err){self.postMessage({type:&#x27;loaderror&#x27;,error:String(err)})}};`;
-let worker=null,busy=false,timer=null,activeTarget=null;function release(){clearTimeout(timer);busy=false;for(let id of [&#x27;run&#x27;,&#x27;gameRun&#x27;])$(id).disabled=false;for(let id of [&#x27;stop&#x27;,&#x27;gameStop&#x27;])$(id).disabled=true;activeTarget=null}function stop(msg=&#x27;실행을 중지했어요. 코드를 확인하고 다시 실행하세요.&#x27;){if(worker)worker.terminate();worker=null;if(activeTarget)$(activeTarget).textContent=msg;release();$(&#x27;engine&#x27;).textContent=&#x27;다음 실행 때 Python 엔진을 다시 불러옵니다.&#x27;}
-function runPython(code,answers,game=false){if(busy)return;busy=true;activeTarget=game?&#x27;gameOutput&#x27;:&#x27;output&#x27;;let dest=$(activeTarget);dest.textContent=&#x27;Python 실행 준비 중… (처음에는 인터넷 연결이 필요해요)&#x27;;$(&#x27;run&#x27;).disabled=$(&#x27;gameRun&#x27;).disabled=true;$(&#x27;stop&#x27;).disabled=$(&#x27;gameStop&#x27;).disabled=false;try{if(!worker){let url=URL.createObjectURL(new Blob([workerSource],{type:&#x27;text/javascript&#x27;}));worker=new Worker(url);URL.revokeObjectURL(url)}worker.onmessage=async e=&gt;{let m=e.data;if(m.type===&#x27;ready&#x27;){clearTimeout(timer);timer=setTimeout(()=&gt;stop(&#x27;실행 시간이 길어 중지했어요. 반복 횟수와 코드를 확인하세요.&#x27;),5000);$(&#x27;engine&#x27;).textContent=&#x27;Python 엔진 준비 완료 (실제 Python 실행)&#x27;;dest.textContent=&#x27;실행 중…&#x27;;return}if(m.type===&#x27;loaderror&#x27;){stop(&#x27;Python 엔진을 불러오지 못했어요. 인터넷 또는 학교 네트워크 차단 여부를 확인하세요.\n&#x27;+m.error);return}if(m.type===&#x27;result&#x27;){clearTimeout(timer);dest.textContent=(m.output||&#x27;&#x27;)+(m.error?&#x27;\n⚠ 오류를 확인해 보세요.\n&#x27;+m.error:(!m.output&amp;&amp;!game?&#x27;실행 완료 (출력 없음)&#x27;:&#x27;&#x27;));if(game&amp;&amp;!m.error){let w=worker;await animate(m.actions);if(worker!==w)return}release()}};worker.onerror=e=&gt;stop(&#x27;실행 환경 오류: &#x27;+(e.message||&#x27;인터넷 연결을 확인하세요.&#x27;));timer=setTimeout(()=&gt;stop(&#x27;엔진 연결 시간이 초과되었습니다. 인터넷 연결을 확인한 후 다시 실행하세요.&#x27;),90000);worker.postMessage({code,answers,game})}catch(e){stop(&#x27;실행 환경을 열 수 없습니다: &#x27;+e.message)}}
-$(&#x27;run&#x27;).onclick=()=&gt;D.n===3&amp;&amp;current===2?show(&#x27;game&#x27;):runPython($(&#x27;code&#x27;).value,$(&#x27;answers&#x27;).value);$(&#x27;stop&#x27;).onclick=()=&gt;stop();$(&#x27;gameStop&#x27;).onclick=()=&gt;stop();for(let id of [&#x27;code&#x27;,&#x27;gameCode&#x27;])$(id).addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Tab&#x27;&amp;&amp;!e.shiftKey){e.preventDefault();e.target.setRangeText(&#x27;    &#x27;,e.target.selectionStart,e.target.selectionEnd,&#x27;end&#x27;)}else if(e.key===&#x27;Escape&#x27;){e.target.blur()}});selectTask(0,false);updateSummary();
-// Instant concept demos (visual simulations, separate from the real Python runner).
-let demo=$(&#x27;demo&#x27;);demo.append(el(&#x27;h3&#x27;,&#x27;먼저 체험해 보기 · 개념 시뮬레이션&#x27;));let controls=el(&#x27;div&#x27;,null,&#x27;buttons&#x27;), view=el(&#x27;pre&#x27;,&#x27;&#x27;);demo.append(controls,view);function field(type,value,placeholder){let x=el(&#x27;input&#x27;);x.type=type;x.value=value;x.placeholder=placeholder;controls.append(x);return x}function demoButton(t,fn){let b=el(&#x27;button&#x27;,t,&#x27;primary&#x27;);b.onclick=fn;controls.append(b)}
-if(D.n===1){let eye=&#x27;O O&#x27;,mouth=&#x27;___&#x27;,name=field(&#x27;text&#x27;,&#x27;코딩봇&#x27;,&#x27;캐릭터 이름&#x27;);function draw(){view.textContent=`+-------+\n|  ${eye}  |\n|  ${mouth}  |\n+-------+\n안녕! 나는 ${name.value}!`}name.oninput=draw;demoButton(&#x27;눈 바꾸기&#x27;,()=&gt;{eye=eye===&#x27;O O&#x27;?&#x27;^ ^&#x27;:&#x27;O O&#x27;;draw()});demoButton(&#x27;입 바꾸기&#x27;,()=&gt;{mouth=mouth===&#x27;___&#x27;?&#x27; U &#x27;:&#x27;___&#x27;;draw()});draw()}
-if(D.n===2){let name=field(&#x27;text&#x27;,&#x27;코딩왕&#x27;,&#x27;별명&#x27;),age=field(&#x27;number&#x27;,&#x27;12&#x27;,&#x27;가상의 나이&#x27;);age.min=0;age.max=120;demoButton(&#x27;미래 나이 확인&#x27;,()=&gt;{let n=Number(age.value);view.textContent=age.value!==&#x27;&#x27;&amp;&amp;Number.isInteger(n)&amp;&amp;n&gt;=0&amp;&amp;n&lt;=120?`${name.value} 반가워!\n10년 후에는 ${n+10}살!\n20년 후에는 ${n+20}살!`:&#x27;0~120 사이의 정수를 입력하세요.&#x27;});view.textContent=&#x27;별명과 가상 나이를 바꿔 보세요.&#x27;}
-if(D.n===3){let r=field(&#x27;range&#x27;,&#x27;5&#x27;,&#x27;반복 횟수&#x27;);r.min=1;r.max=10;let draw=()=&gt;{view.textContent=`for i in range(${r.value}):\n    print(&quot;★&quot;)\n\n결과: ${&#x27;★ &#x27;.repeat(Number(r.value))}\n총 ${r.value}번 반복`};r.oninput=draw;draw()}
-if(D.n===4){let p=field(&#x27;text&#x27;,&#x27;&#x27;,&#x27;암호 입력&#x27;);demoButton(&#x27;보물상자 열기&#x27;,()=&gt;{view.textContent=p.value===&#x27;1234&#x27;?&#x27;🏆 성공! 보물상자가 열렸어요!&#x27;:&#x27;🔒 암호가 틀렸어요. 다시 도전!&#x27;});view.textContent=&#x27;🔒 힌트: 암호는 1234&#x27;;p.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Enter&#x27;)controls.querySelector(&#x27;button&#x27;).click()})}
-const stages=[{start:[1,1],goal:[4,1],walls:[],desc:&#x27;1탄 · 오른쪽으로 3칸 이동하기&#x27;,hint:&#x27;range(3)과 move()를 사용해요.&#x27;,code:&#x27;for i in range(2):\n    move()&#x27;},{start:[0,2],goal:[4,0],walls:[[4,1],[3,2],[1,0]],desc:&#x27;2탄 · 오른쪽 2칸, 위 2칸, 오른쪽 2칸&#x27;,hint:&#x27;move() 2번, up() 2번, move() 2번을 반복문으로 표현해요.&#x27;,code:&#x27;for i in range(2):\n    move()\n# 위로 이동하는 코드를 추가하세요.&#x27;},{start:[0,2],goal:[6,0],walls:[[2,2],[3,2],[4,2],[0,0],[4,0]],desc:&#x27;3탄 · 벽을 피해 나만의 길 설계하기&#x27;,hint:&#x27;오른쪽 1칸 → 위 1칸 → 오른쪽 5칸 → 위 1칸 경로가 가능해요.&#x27;,code:&#x27;move()\nup()\n# 보물까지 가는 코드를 추가하세요.&#x27;}];let stage=0,pos=[1,1],trail=new Set();function drawMap(){let s=stages[stage];$(&#x27;map&#x27;).replaceChildren();for(let y=0;y&lt;3;y++)for(let x=0;x&lt;7;x++){let key=x+&#x27;,&#x27;+y,wall=s.walls.some(([a,b])=&gt;a===x&amp;&amp;b===y);let c=el(&#x27;div&#x27;,pos[0]===x&amp;&amp;pos[1]===y?&#x27;🤖&#x27;:s.goal[0]===x&amp;&amp;s.goal[1]===y?&#x27;🏆&#x27;:wall?&#x27;🧱&#x27;:&#x27;&#x27;,&#x27;cell&#x27;+(wall?&#x27; wall&#x27;:trail.has(key)?&#x27; trail&#x27;:&#x27;&#x27;));$(&#x27;map&#x27;).append(c)}}function loadStage(i){if(busy)return;stage=i;let s=stages[i];pos=s.start.slice();trail=new Set([pos.join(&#x27;,&#x27;)]);$(&#x27;gameCode&#x27;).value=s.code;$(&#x27;stageDesc&#x27;).textContent=s.desc;$(&#x27;stageHint&#x27;).textContent=s.hint;$(&#x27;gameOutput&#x27;).textContent=&#x27;코드를 수정한 뒤 실행하세요.&#x27;;[...$(&#x27;stages&#x27;).children].forEach((b,j)=&gt;b.classList.toggle(&#x27;primary&#x27;,j===i));drawMap()}async function animate(actions){let s=stages[stage],w=worker;pos=s.start.slice();trail=new Set([pos.join(&#x27;,&#x27;)]);drawMap();let fail=&#x27;&#x27;;for(let a of actions){if(w!==worker)return;let dx=a===&#x27;R&#x27;?1:a===&#x27;L&#x27;?-1:0,dy=a===&#x27;D&#x27;?1:a===&#x27;U&#x27;?-1:0,x=pos[0]+dx,y=pos[1]+dy;if(x&lt;0||x&gt;=7||y&lt;0||y&gt;=3||s.walls.some(([u,v])=&gt;u===x&amp;&amp;v===y)){fail=&#x27;벽 또는 지도 끝에 부딪혔어요!&#x27;;break}pos=[x,y];trail.add(pos.join(&#x27;,&#x27;));drawMap();await new Promise(r=&gt;setTimeout(r,220))}if(w!==worker)return;let win=!fail&amp;&amp;pos[0]===s.goal[0]&amp;&amp;pos[1]===s.goal[1];if(win){cleared.add(stage);updateSummary()}$(&#x27;gameOutput&#x27;).textContent+=(win?&#x27;\n🎉 보물찾기 성공!&#x27;:`\n${fail||&#x27;아직 보물에 도착하지 않았어요. 코드를 수정하세요.&#x27;}`)+`\n실행한 이동 명령: ${actions.length}개`}
-stages.forEach((s,i)=&gt;{let b=el(&#x27;button&#x27;,`${i+1}탄`);b.onclick=()=&gt;loadStage(i);$(&#x27;stages&#x27;).append(b)});loadStage(0);$(&#x27;gameReset&#x27;).onclick=()=&gt;loadStage(stage);$(&#x27;gameRun&#x27;).onclick=()=&gt;runPython($(&#x27;gameCode&#x27;).value,&#x27;&#x27;,true);
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
-</div><script>
-const numbers=[1,2];function select(n){for(const x of numbers){const t=document.getElementById('tab-'+x);t.setAttribute('aria-selected',String(n===x));t.tabIndex=n===x?0:-1;document.getElementById('lesson-'+x).hidden=n!==x}}for(const n of numbers){const t=document.getElementById('tab-'+n);t.addEventListener('click',()=>select(n));t.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();let x=e.key==='Home'?numbers[0]:e.key==='End'?numbers[1]:numbers.find(v=>v!==n);select(x);document.getElementById('tab-'+x).focus()}})}
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>삼육초 Python Survival - 파이널 총정리 &amp; 기타제어문</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background-color: #0f172a; color: #f8fafc; overflow-y: scroll; }
+        
+        /* 탭 및 애니메이션 */
+        .tab-btn { transition: all 0.3s ease; border-bottom: 4px solid transparent; }
+        .tab-btn.active { color: #4ade80; border-bottom: 4px solid #4ade80; background-color: #1e293b; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 라디오 버튼 커스텀 (게이밍 테마) */
+        .option-label { transition: all 0.2s; border: 2px solid #334155; }
+        .option-label:hover { border-color: #4ade80; background-color: #1e293b; transform: translateX(5px); }
+        input[type="radio"] { display: none; }
+        input[type="radio"]:checked + .option-text { font-weight: bold; color: #4ade80; }
+        .option-label:has(input[type="radio"]:checked) { border-color: #4ade80; background-color: #064e3b; box-shadow: 0 0 10px rgba(74, 222, 128, 0.3); }
+        
+        .feedback-box { display: none; margin-top: 12px; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 1.05em; animation: fadeIn 0.3s; }
+        .feedback-correct { background-color: #14532d; color: #4ade80; border: 1px solid #4ade80; }
+        .feedback-incorrect { background-color: #7f1d1d; color: #fca5a5; border: 1px solid #f87171; }
+        .explanation-text { font-size: 0.9em; font-weight: normal; margin-top: 8px; color: #e2e8f0; line-height: 1.5; }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- 점수판 (스크롤 시 우측 상단 고정) -->
+    <div class="fixed top-4 right-4 bg-slate-800 border-2 border-yellow-400 text-yellow-400 font-bold px-4 py-2 rounded-xl shadow-lg z-50 text-lg md:text-xl flex items-center gap-2 transition-all duration-300" id="score-box">
+        🏆 점수: <span id="score-value">0</span> 점
+    </div>
+
+    <header class="max-w-6xl mx-auto pt-10 pb-6 px-4 text-center">
+        <div class="inline-block bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold px-4 py-1 rounded-full text-sm md:text-base mb-3">
+            🎓 삼육초 SW동아리반 텍스트코딩 파이널 매치
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-teal-300 to-blue-500 mb-3 drop-shadow-lg">
+            🐍 삼육초 Python Survival: 최종 총정리
+        </h1>
+        <p class="text-slate-400 text-base md:text-lg mb-2">핵심 문법 8대장 복습부터 기타제어문(continue · break · pass) 버그 헌팅까지!</p>
+    </header>
+
+    <!-- 네비게이션 탭 -->
+    <nav class="max-w-6xl mx-auto px-4 mb-8">
+        <div class="flex flex-wrap justify-center bg-slate-800 rounded-xl p-2 gap-1 md:gap-2 shadow-xl border border-slate-700">
+            <button class="tab-btn active px-3 py-2 md:px-4 md:py-3 rounded-lg font-bold text-slate-300 hover:text-white flex items-center gap-1" onclick="openTab('sec-0', this)">
+                <span>📘 1. 전체 문법 복습 (8개)</span>
+            </button>
+            <button class="tab-btn px-3 py-2 md:px-4 md:py-3 rounded-lg font-bold text-slate-300 hover:text-white flex items-center gap-1" onclick="openTab('sec-02', this)">
+                <span>💡 2. 신규 개념 (continue/break/pass)</span>
+            </button>
+            <div class="w-px bg-slate-600 my-2"></div>
+            <button class="tab-btn px-3 py-2 rounded-lg font-bold text-slate-300 hover:text-white" onclick="openTab('sec-1', this)">1. PRINT (5문)</button>
+            <button class="tab-btn px-3 py-2 rounded-lg font-bold text-slate-300 hover:text-white" onclick="openTab('sec-2', this)">2. 변수 (5문)</button>
+            <button class="tab-btn px-3 py-2 rounded-lg font-bold text-slate-300 hover:text-white" onclick="openTab('sec-3', this)">3. INPUT (5문)</button>
+            <button class="tab-btn px-3 py-2 rounded-lg font-bold text-slate-300 hover:text-white" onclick="openTab('sec-4', this)">4. INT (5문)</button>
+            <button class="tab-btn px-3 py-2 rounded-lg font-bold text-slate-300 hover:text-white" onclick="openTab('sec-5', this)">5. F-STRING (5문)</button>
+            <button class="tab-btn px-3 py-2 rounded-lg font-bold text-slate-300 hover:text-white" onclick="openTab('sec-6', this)">6. FOR (5문)</button>
+            <button class="tab-btn px-3 py-2 rounded-lg font-bold text-yellow-400 hover:text-yellow-300" onclick="openTab('sec-7', this)">7. IF문 (10문)</button>
+            <button class="tab-btn px-3 py-2 rounded-lg font-bold text-cyan-400 hover:text-cyan-300" onclick="openTab('sec-8', this)">8. WHILE문 (10문)</button>
+            <div class="w-px bg-slate-600 my-2"></div>
+            <button class="tab-btn px-3 py-2 rounded-lg font-bold text-rose-400 hover:text-rose-300 border border-rose-500/40 bg-rose-500/10" onclick="openTab('sec-9', this)">9. 기타제어문 (10문)⭐</button>
+        </div>
+    </nav>
+
+    <main id="main-content" class="max-w-6xl mx-auto px-4">
+        
+        <!-- ==================== SHEET 1: 그동안 배운 핵심 문법 8가지 총복습 ==================== -->
+        <div id="sec-0" class="tab-content active space-y-8">
+            <div class="bg-slate-800 rounded-2xl p-6 md:p-8 border border-slate-700 shadow-2xl">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-green-400 mb-6 flex items-center gap-3">
+                    🔄 그동안 배운 핵심 문법 8가지 총복습
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-700">
+                        <div class="text-xl md:text-2xl text-green-400 font-extrabold mb-2">1. PRINT (컴퓨터의 입 👄)</div>
+                        <p class="text-base md:text-lg text-slate-200 mb-3 leading-relaxed">화면에 글자나 숫자를 출력. 문자는 따옴표 필수!</p>
+                        <div class="bg-slate-950 p-3.5 rounded-lg text-emerald-300 font-mono text-base md:text-lg">print("안녕!") <span class="text-slate-500"># 안녕!</span></div>
+                    </div>
+
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-700">
+                        <div class="text-xl md:text-2xl text-green-400 font-extrabold mb-2">2. 변수 (기억 상자 📦)</div>
+                        <p class="text-base md:text-lg text-slate-200 mb-3 leading-relaxed">오른쪽 값을 왼쪽 이름표 상자에 저장 (`=` 대입).</p>
+                        <div class="bg-slate-950 p-3.5 rounded-lg text-emerald-300 font-mono text-base md:text-lg">score = 100</div>
+                    </div>
+
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-700">
+                        <div class="text-xl md:text-2xl text-green-400 font-extrabold mb-2">3. INPUT (컴퓨터의 귀 👂)</div>
+                        <p class="text-base md:text-lg text-slate-200 mb-3 leading-relaxed">키보드 입력을 기다림. 결과는 무조건 '문자열'.</p>
+                        <div class="bg-slate-950 p-3.5 rounded-lg text-emerald-300 font-mono text-base md:text-lg">name = input("이름: ")</div>
+                    </div>
+
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-700">
+                        <div class="text-xl md:text-2xl text-green-400 font-extrabold mb-2">4. INT (숫자 번역기 🔢)</div>
+                        <p class="text-base md:text-lg text-slate-200 mb-3 leading-relaxed">문자열 형태의 숫자를 진짜 계산 가능한 정수로 변환.</p>
+                        <div class="bg-slate-950 p-3.5 rounded-lg text-emerald-300 font-mono text-base md:text-lg">age = int(input("나이: "))</div>
+                    </div>
+
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-700">
+                        <div class="text-xl md:text-2xl text-green-400 font-extrabold mb-2">5. F-STRING (문장 조립 🪄)</div>
+                        <p class="text-base md:text-lg text-slate-200 mb-3 leading-relaxed">따옴표 앞에 `f`, 변수는 `{중괄호}` 안에 삽입.</p>
+                        <div class="bg-slate-950 p-3.5 rounded-lg text-emerald-300 font-mono text-base md:text-lg">print(f"안녕 {name}")</div>
+                    </div>
+
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-700">
+                        <div class="text-xl md:text-2xl text-green-400 font-extrabold mb-2">6. FOR (쳇바퀴 반복 🎡)</div>
+                        <p class="text-base md:text-lg text-slate-200 mb-3 leading-relaxed">정해진 횟수만큼 차례대로 반복 (`range(5)` = 0~4).</p>
+                        <div class="bg-slate-950 p-3.5 rounded-lg text-emerald-300 font-mono text-base md:text-lg">for i in range(3): print(i)</div>
+                    </div>
+
+                    <div class="bg-slate-900 p-6 rounded-xl border border-yellow-500/40">
+                        <div class="text-xl md:text-2xl text-yellow-400 font-extrabold mb-2">7. IF문 (갈림길 신호등 🚦)</div>
+                        <p class="text-base md:text-lg text-slate-200 mb-3 leading-relaxed">조건이 참(`True`)일 때만 실행. 콜론(`:`)과 들여쓰기 필수!</p>
+                        <div class="bg-slate-950 p-3.5 rounded-lg text-yellow-300 font-mono text-base md:text-lg">if score >= 80: print("합격!")</div>
+                    </div>
+
+                    <div class="bg-slate-900 p-6 rounded-xl border border-cyan-500/40">
+                        <div class="text-xl md:text-2xl text-cyan-400 font-extrabold mb-2">8. WHILE문 (조건부 도돌이표 🔄)</div>
+                        <p class="text-base md:text-lg text-slate-200 mb-3 leading-relaxed">조건이 참인 동안 계속 반복. 무한루프 탈출 조건 필수!</p>
+                        <div class="bg-slate-950 p-3.5 rounded-lg text-cyan-300 font-mono text-base md:text-lg">while hp > 0: hp -= 10</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SHEET 2: 신규 개념 (continue / break / pass) ==================== -->
+        <div id="sec-02" class="tab-content space-y-10">
+            
+            <!-- 1. [신규 개념 1] CONTINUE : 이번 판만 스킵 버튼 -->
+            <div class="bg-slate-800 rounded-2xl p-6 md:p-8 border-l-8 border-amber-400 shadow-2xl flex flex-col lg:flex-row gap-8 items-center">
+                <div class="flex-1 space-y-4">
+                    <div class="inline-block bg-amber-500/20 text-amber-400 font-bold text-sm md:text-base px-4 py-1.5 rounded-full">NEW CONCEPT 1</div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-amber-400">1. continue : 이번 단계만 건너뛰기 ⏭️</h2>
+                    <p class="text-slate-200 leading-relaxed text-lg md:text-xl font-medium">
+                        반복문을 완전히 끝내는 것이 아니라, <strong>현재 진행 중인 이번 차례만 쏙 건너뛰고(Skip)</strong> 다음 반복 순서로 넘어가는 명령어입니다.
+                    </p>
+                    
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-2 text-base md:text-lg">
+                        <div class="text-amber-300 font-bold text-lg md:text-xl">💡 핵심 동작 원리:</div>
+                        <p class="text-slate-200">
+                            <code class="text-amber-300 font-bold">continue</code>를 만나는 순간 그 아래에 있는 코드는 실행하지 않고, 곧바로 다음 번호(<code class="text-green-400">i</code>)를 꺼내러 반복문 맨 위로 점프합니다!
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl text-green-300 font-mono text-lg md:text-2xl leading-relaxed border border-slate-700 shadow-inner">
+                        <span class="text-purple-400 font-bold">for</span> i <span class="text-purple-400 font-bold">in</span> <span class="text-yellow-300">range</span>(1, 11):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-purple-400 font-bold">if</span> i == 5:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-amber-400 font-bold">continue</span> &nbsp;<span class="text-slate-500 text-base md:text-lg"># 5번만 건너뛰어라!</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-blue-400">print</span>(i) &nbsp;<span class="text-slate-400 text-base md:text-lg"># 결과: 1, 2, 3, 4, 6, 7, 8, 9, 10 (5만 빠짐!)</span>
+                    </div>
+                </div>
+
+                <!-- SVG 일러스트: 징검다리 건너뛰기 -->
+                <div class="w-full lg:w-80 h-64 bg-slate-900 rounded-xl flex items-center justify-center border border-slate-700 shadow-inner p-4 relative shrink-0">
+                    <svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md">
+                        <rect x="18" y="95" width="38" height="38" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="3"/>
+                        <text x="37" y="120" font-family="sans-serif" font-size="16" fill="#4ade80" font-weight="bold" text-anchor="middle">4</text>
+                        
+                        <rect x="91" y="95" width="38" height="38" rx="8" fill="#7f1d1d" stroke="#f87171" stroke-width="3" stroke-dasharray="4"/>
+                        <text x="110" y="120" font-family="sans-serif" font-size="16" fill="#fca5a5" font-weight="bold" text-anchor="middle">5</text>
+                        
+                        <rect x="164" y="95" width="38" height="38" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="3"/>
+                        <text x="183" y="120" font-family="sans-serif" font-size="16" fill="#4ade80" font-weight="bold" text-anchor="middle">6</text>
+                        
+                        <!-- Jump arc over 5 -->
+                        <path d="M 37 90 Q 110 20 180 86" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+                        <polygon points="183,91 172,85 182,78" fill="#fbbf24"/>
+                        <text x="110" y="32" font-family="sans-serif" font-size="14" fill="#fbbf24" font-weight="bold" text-anchor="middle">continue (5번 스킵!)</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 2. [신규 개념 2] BREAK : 긴급 탈출 비상구 -->
+            <div class="bg-slate-800 rounded-2xl p-6 md:p-8 border-l-8 border-rose-500 shadow-2xl flex flex-col lg:flex-row gap-8 items-center">
+                <div class="flex-1 space-y-4">
+                    <div class="inline-block bg-rose-500/20 text-rose-400 font-bold text-sm md:text-base px-4 py-1.5 rounded-full">NEW CONCEPT 2</div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-rose-400">2. break : 반복문 즉시 중단 및 탈출 🚪</h2>
+                    <p class="text-slate-200 leading-relaxed text-lg md:text-xl font-medium">
+                        "멈춰! 지금 당장 반복문을 부수고 밖으로 나가라!" 뒤에 반복할 횟수가 아무리 많이 남아 있어도 <strong>제어문을 그 즉시 완전히 종료</strong>합니다.
+                    </p>
+
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-2 text-base md:text-lg">
+                        <div class="text-rose-300 font-bold text-lg md:text-xl">🚨 언제 사용할까?</div>
+                        <p class="text-slate-200">
+                            보물상자를 찾았을 때, 비밀번호를 맞혔을 때, 혹은 게임에서 캐릭터 체력이 0이 되어 게임을 즉시 종료해야 할 때 사용합니다!
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl text-green-300 font-mono text-lg md:text-2xl leading-relaxed border border-slate-700 shadow-inner">
+                        <span class="text-purple-400 font-bold">for</span> i <span class="text-purple-400 font-bold">in</span> <span class="text-yellow-300">range</span>(1, 11):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-purple-400 font-bold">if</span> i == 5:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-rose-400 font-bold">break</span> &nbsp;<span class="text-slate-500 text-base md:text-lg"># 5가 되면 반복문 완전 탈출!</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-blue-400">print</span>(i) &nbsp;<span class="text-slate-400 text-base md:text-lg"># 결과: 1, 2, 3, 4 (5부터 끝!)</span>
+                    </div>
+                </div>
+
+                <!-- SVG 일러스트: 비상구 탈출 -->
+                <div class="w-full lg:w-80 h-64 bg-slate-900 rounded-xl flex items-center justify-center border border-slate-700 shadow-inner p-4 relative shrink-0">
+                    <svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md">
+                        <!-- Loop Box -->
+                        <rect x="15" y="25" width="115" height="110" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="3" stroke-dasharray="6"/>
+                        <text x="72" y="55" font-family="sans-serif" font-size="13" fill="#94a3b8" font-weight="bold" text-anchor="middle">1 ~ 10 반복 중</text>
+                        <text x="72" y="88" font-family="sans-serif" font-size="16" fill="#f87171" font-weight="bold" text-anchor="middle">i == 5 도착!</text>
+                        
+                        <!-- Exit Door & Arrow -->
+                        <rect x="165" y="45" width="40" height="70" rx="4" fill="#065f46" stroke="#34d399" stroke-width="3"/>
+                        <text x="185" y="36" font-family="sans-serif" font-size="12" fill="#34d399" font-weight="bold" text-anchor="middle">EXIT</text>
+                        <path d="M 115 80 L 172 80" fill="none" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/>
+                        <polygon points="180,80 166,71 166,89" fill="#f43f5e"/>
+                        <text x="135" y="135" font-family="sans-serif" font-size="14" fill="#fda4af" font-weight="bold" text-anchor="middle">break (완전 종료!)</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 3. [신규 개념 3] PASS : 아무 작업도 안 하는 빈 자리 -->
+            <div class="bg-slate-800 rounded-2xl p-6 md:p-8 border-l-8 border-emerald-400 shadow-2xl flex flex-col lg:flex-row gap-8 items-center">
+                <div class="flex-1 space-y-4">
+                    <div class="inline-block bg-emerald-500/20 text-emerald-400 font-bold text-sm md:text-base px-4 py-1.5 rounded-full">NEW CONCEPT 3</div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-emerald-400">3. pass : 아무 작업도 하지 않고 통과 👻</h2>
+                    <p class="text-slate-200 leading-relaxed text-lg md:text-xl font-medium">
+                        "지금은 아무 일도 하지 말고 조용히 지나가!" 반복을 멈추지도, 건너뛰지도 않고 <strong>그냥 빈칸을 채워주는 투명인간 명령어</strong>입니다.
+                    </p>
+
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-2 text-base md:text-lg">
+                        <div class="text-emerald-300 font-bold text-lg md:text-xl">🛠️ 엔지니어의 실무 활용법:</div>
+                        <p class="text-slate-200">
+                            파이썬은 <code class="text-yellow-300">if i == 5:</code> 아래에 코드가 비어 있으면 <strong>들여쓰기 에러(IndentationError)</strong>를 냅니다. 나중에 기능을 채워 넣기 위해 뼈대만 먼저 만들 때 <code class="text-emerald-400 font-bold">pass</code>를 써둡니다!
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl text-green-300 font-mono text-lg md:text-2xl leading-relaxed border border-slate-700 shadow-inner">
+                        <span class="text-purple-400 font-bold">for</span> i <span class="text-purple-400 font-bold">in</span> <span class="text-yellow-300">range</span>(1, 11):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-purple-400 font-bold">if</span> i == 5:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-emerald-400 font-bold">pass</span> &nbsp;<span class="text-slate-500 text-base md:text-lg"># 아무 일도 안 하고 아래로 진행!</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-blue-400">print</span>(i) &nbsp;<span class="text-slate-400 text-base md:text-lg"># 결과: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (모두 출력!)</span>
+                    </div>
+                </div>
+
+                <!-- SVG 일러스트: 투명 통과 -->
+                <div class="w-full lg:w-80 h-64 bg-slate-900 rounded-xl flex items-center justify-center border border-slate-700 shadow-inner p-4 relative shrink-0">
+                    <svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md">
+                        <rect x="65" y="30" width="90" height="45" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="3" stroke-dasharray="5"/>
+                        <text x="110" y="58" font-family="monospace" font-size="16" fill="#34d399" font-weight="bold" text-anchor="middle">pass</text>
+                        
+                        <path d="M 30 110 L 185 110" fill="none" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>
+                        <polygon points="193,110 180,102 180,118" fill="#4ade80"/>
+                        
+                        <path d="M 110 75 L 110 105" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="3"/>
+                        <text x="110" y="140" font-family="sans-serif" font-size="13" fill="#a7f3d0" font-weight="bold" text-anchor="middle">아무 변화 없이 그대로 진행!</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 4. 한눈에 보는 3대 기타제어문 비교표 -->
+            <div class="bg-slate-800 rounded-2xl p-6 md:p-8 border border-slate-700 shadow-2xl">
+                <h3 class="text-2xl md:text-3xl font-extrabold text-white mb-4">📊 한눈에 비교하기 (<code class="text-yellow-300">for i in range(1, 11)</code> 에서 <code class="text-yellow-300">i == 5</code> 일 때)</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-base md:text-lg">
+                        <thead>
+                            <tr class="bg-slate-900 text-slate-300 border-b border-slate-700">
+                                <th class="p-4">명령어</th>
+                                <th class="p-4">핵심 역할</th>
+                                <th class="p-4">화면 출력 결과</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-700">
+                            <tr class="bg-slate-800/50">
+                                <td class="p-4 font-mono font-bold text-amber-400 text-xl">continue</td>
+                                <td class="p-4 text-slate-200">5번 차례만 건너뛰고 계속 반복</td>
+                                <td class="p-4 font-mono text-amber-300">1, 2, 3, 4, <span class="underline decoration-rose-500">(5 생략)</span>, 6, 7, 8, 9, 10</td>
+                            </tr>
+                            <tr class="bg-slate-800/50">
+                                <td class="p-4 font-mono font-bold text-rose-400 text-xl">break</td>
+                                <td class="p-4 text-slate-200">5번을 만나는 순간 반복문 완전 탈출</td>
+                                <td class="p-4 font-mono text-rose-300">1, 2, 3, 4 <span class="text-slate-400">(종료!)</span></td>
+                            </tr>
+                            <tr class="bg-slate-800/50">
+                                <td class="p-4 font-mono font-bold text-emerald-400 text-xl">pass</td>
+                                <td class="p-4 text-slate-200">아무 작업도 안 하고 다음 줄(`print(i)`) 실행</td>
+                                <td class="p-4 font-mono text-emerald-300">1, 2, 3, 4, 5, 6, 7, 8, 9, 10 <span class="text-slate-400">(전체 출력)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== 문제 컨테이너 (시트 3~11: 총 60문항) ==================== -->
+        <div id="sec-1" class="tab-content"><div id="quiz-container-1" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div></div>
+        <div id="sec-2" class="tab-content"><div id="quiz-container-2" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div></div>
+        <div id="sec-3" class="tab-content"><div id="quiz-container-3" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div></div>
+        <div id="sec-4" class="tab-content"><div id="quiz-container-4" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div></div>
+        <div id="sec-5" class="tab-content"><div id="quiz-container-5" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div></div>
+        <div id="sec-6" class="tab-content"><div id="quiz-container-6" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div></div>
+        <div id="sec-7" class="tab-content"><div id="quiz-container-7" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div></div>
+        <div id="sec-8" class="tab-content"><div id="quiz-container-8" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div></div>
+        <div id="sec-9" class="tab-content"><div id="quiz-container-9" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div></div>
+
+    </main>
+
+    <script>
+        // 총 60개 문제 데이터베이스 (기존 50문항 + 기타제어문 10문항)
+        const quizData = {
+            1: [ // PRINT (5문제)
+                { q: "print('파이썬', '재밌다') 코드를 실행했을 때 출력 결과는 무엇일까요?", options: ["파이썬재밌다", "파이썬 재밌다", "'파이썬' '재밌다'", "에러 발생"], ans: 1, exp: "print() 안에 쉼표(,)를 쓰면 항목 사이에 자동으로 한 칸 띄어쓰기가 들어갑니다." },
+                { q: "다음 중 숫자 계산 결과인 30을 출력하는 올바른 코드는?", options: ["print('10 + 20')", "print(\"10 + 20\")", "print(10 + 20)", "print(1020)"], ans: 2, exp: "따옴표를 붙이면 문자열로 취급되어 글자 그대로 출력되고, 따옴표가 없어야 실제 수학 계산이 됩니다." },
+                { q: "역슬래시 하나(\\ )를 화면에 출력하고 싶을 때 따옴표 안에 어떻게 적어야 할까요?", options: ["\\", "\\\\", "/\\", "\\/"], ans: 1, exp: "역슬래시는 특수 기호 마법을 해제하기 위해 두 번(\\\\) 써야 1개가 출력됩니다." },
+                { q: "다음 코드 중 문법 에러(SyntaxError)가 발생하는 것은?", options: ["print(100)", "print(\"100\")", "print(안녕)", "print('안녕')"], ans: 2, exp: "문자 안녕을 출력할 때 따옴표를 안 붙이면 파이썬은 변수로 오인하여 에러를 냅니다." },
+                { q: "print('A')<br>print('B')<br>위 코드를 실행하면 어떻게 출력될까요?", options: ["AB", "A와 B가 각각 다른 줄에 출력", "A B", "B A"], ans: 1, exp: "print() 명령은 실행을 마친 뒤 자동으로 줄바꿈(엔터)을 수행합니다." }
+            ],
+            2: [ // 변수 (5문제)
+                { q: "score = 50<br>score = 100<br>print(score)<br>출력 결과는 무엇일까요?", options: ["50", "100", "150", "에러"], ans: 1, exp: "변수는 하나의 값만 기억하는 상자입니다. 새 값을 넣으면 이전 값은 지워집니다(덮어쓰기)." },
+                { q: "파이썬에서 변수 이름으로 사용할 수 '없는' 것은?", options: ["my_age", "score1", "1st_place", "User_Name"], ans: 2, exp: "변수 이름의 첫 글자에는 숫자가 올 수 없습니다." },
+                { q: "a = 10<br>b = a<br>a = 20<br>print(b)의 출력 결과는?", options: ["10", "20", "a", "b"], ans: 0, exp: "b = a 시점에 a에 들어있던 값 10이 b에 복사되었으므로, 나중에 a가 바뀌어도 b는 10입니다." },
+                { q: "코딩에서 x = 5 의 의미로 가장 올바른 것은?", options: ["x와 5는 완전히 같다", "오른쪽의 5를 왼쪽 x 상자에 저장해라", "왼쪽 x를 오른쪽 5에 저장해라", "x가 5인지 확인해라"], ans: 1, exp: "등호(=)는 대입 연산자로, 오른쪽 값을 왼쪽 변수에 보관하라는 명령입니다." },
+                { q: "변수 x, y의 값을 서로 맞바꾸는 코드로 올바른 것은? (x, y = 3, 5)", options: ["x = y; y = x", "temp = x; x = y; y = temp", "x = 5; y = 3", "y = x"], ans: 1, exp: "임시 보관 상자(temp)를 이용해야 데이터 유실 없이 두 변수의 값을 안전하게 교체할 수 있습니다." }
+            ],
+            3: [ // INPUT (5문제)
+                { q: "input() 함수가 사용자에게 전달받은 값의 기본 데이터 타입은?", options: ["정수(int)", "실수(float)", "문자열(str)", "참/거짓(bool)"], ans: 2, exp: "input()으로 입력받은 데이터는 숫자를 입력하더라도 무조건 '문자열'로 인식됩니다." },
+                { q: "age = input('나이: ') 코드가 실행될 때 '15'를 입력하면 age에 저장되는 값은?", options: ["숫자 15", "문자열 \"15\"", "나이: 15", "에러"], ans: 1, exp: "키보드로 친 15는 문자가 씌워진 문자열 \"15\" 형태로 저장됩니다." },
+                { q: "name = input('이름이 뭐야? ') 에서 '이름이 뭐야? '의 역할은?", options: ["변수 이름", "사용자 입력 안내 문구", "출력할 최종 정답", "에러 방지용 문구"], ans: 1, exp: "input() 괄호 안의 글자는 화면에 띄워 사용자에게 입력을 유도하는 프롬프트(안내문)입니다." },
+                { q: "다음 중 사용자에게 입력을 받아 food 변수에 저장하는 올바른 코드는?", options: ["input('음식: ') = food", "food == input('음식: ')", "food = input('음식: ')", "print(input('음식: '))"], ans: 2, exp: "변수 이름(food)이 왼쪽에 오고, input() 함수가 오른쪽에 위치해야 합니다." },
+                { q: "x = input()<br>y = input()<br>사용자가 3과 4를 차례로 입력하고 print(x + y)를 실행하면?", options: ["7", "34", "\"7\"", "에러"], ans: 1, exp: "x, y 모두 문자열(\"3\", \"4\")이므로 + 기호는 숫자의 덧셈이 아니라 글자 이어붙이기(\"34\")가 됩니다." }
+            ],
+            4: [ // INT (5문제)
+                { q: "int('50') + int('30') 코드의 실행 결과는?", options: ["80", "5030", "\"80\"", "에러"], ans: 0, exp: "int()가 문자열 \"50\"과 \"30\"을 진짜 정수로 번역하여 50 + 30 = 80 계산이 수행됩니다." },
+                { q: "사용자에게 숫자를 입력받아 바로 진짜 정수로 저장하는 가장 완벽한 형태는?", options: ["num = input(int('숫자: '))", "num = int(input('숫자: '))", "num = int('숫자: ')", "num = input('int')"], ans: 1, exp: "input()으로 입력받은 문자열을 바깥의 int()로 감싸 번역해 주는 것이 정석입니다." },
+                { q: "num = int('hello') 코드를 실행하면 어떤 일이 벌어질까요?", options: ["hello 정수 변환 성공", "0이 출력됨", "ValueError 에러 발생", "None 반환"], ans: 2, exp: "숫자로 바꿀 수 없는 글자('hello')를 int()에 넣으면 번역할 수 없어 ValueError가 납니다." },
+                { q: "a = int(input()) 실행 후 5를 입력했을 때, a + 10의 결과는?", options: ["510", "15", "\"15\"", "에러"], ans: 1, exp: "int()를 통과했으므로 정수 5가 되어 5 + 10 = 15가 됩니다." },
+                { q: "다음 중 int() 함수에 대한 설명으로 틀린 것은?", options: ["문자열 형태의 숫자를 정수로 바꾼다.", "소수점 이하를 버리고 정수로 다듬는다.", "input()과 함께 자주 쓰인다.", "글자 '가나다'를 숫자 123으로 자동 번역한다."], ans: 3, exp: "int()는 숫자 형태를 가진 문자열(\"123\" 등)만 정수로 변환할 수 있습니다." }
+            ],
+            5: [ // F-STRING (5문제)
+                { q: "name = '영희'<br>print(f'안녕 {name}')의 출력 결과는?", options: ["안녕 {name}", "안녕 영희", "f'안녕 영희'", "에러"], ans: 1, exp: "f-string 덕분에 {name} 자리에 변수 안의 데이터 '영희'가 쏙 들어갑니다." },
+                { q: "f-string을 사용할 때 따옴표 앞에 반드시 붙여야 하는 알파벳은?", options: ["p", "s", "f", "v"], ans: 2, exp: "Format(포맷)을 뜻하는 소문자 'f'를 따옴표 시작점 바로 앞에 써야 합니다." },
+                { q: "name = '철수'<br>print('안녕 {name}') (f를 누락함) 의 실행 결과는?", options: ["안녕 철수", "안녕 {name}", "안녕 name", "에러"], ans: 1, exp: "소문자 f를 빼먹으면 중괄호 { }가 마법을 잃고 문자 그대로 출력됩니다." },
+                { q: "print(f'10 + 20 = {10 + 20}') 의 출력 결과는?", options: ["10 + 20 = {10 + 20}", "10 + 20 = 30", "10 + 20 = 10 + 20", "에러"], ans: 1, exp: "f-string의 중괄호 { } 안에는 변수뿐만 아니라 수식도 넣을 수 있어 계산 결과 30이 들어갑니다." },
+                { q: "age = 14<br>print(f'내 나이는 {age}살') 코드로 옳은 이유는?", options: ["int() 없이도 숫자 변수를 문장에 자연스럽게 합쳐줌", "속도가 제일 느림", "따옴표가 필요 없음", "f를 뒤에 써야 함"], ans: 0, exp: "f-string은 숫자와 문자를 `+`로 이어 붙일 때 생기는 타입 에러를 깔끔하게 해결해 줍니다." }
+            ],
+            6: [ // FOR (5문제)
+                { q: "for i in range(5):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)<br>에서 i에 들어가는 첫 번째와 마지막 숫자는?", options: ["1과 5", "0과 5", "0과 4", "1과 4"], ans: 2, exp: "range(5)는 0부터 시작하여 5 전까지(0, 1, 2, 3, 4) 총 5번 반복합니다." },
+                { q: "for i in range(1, 4):<br>&nbsp;&nbsp;&nbsp;&nbsp;print('파이썬')<br>에서 '파이썬'은 총 몇 번 출력될까요?", options: ["4번", "3번", "1번", "5번"], ans: 1, exp: "range(1, 4)는 1, 2, 3까지 총 3번 실행됩니다 (끝 숫자는 포함 안 됨)." },
+                { q: "for문 실행 시 반복할 코드 블록을 구분하기 위해 필수적인 문법 요소는?", options: ["중괄호 { }", "들여쓰기 (Indentation)", "세미콜론 ;", "대괄호 [ ]"], ans: 1, exp: "파이썬에서는 콜론(:) 아래에 들여쓰기된 코드들을 루프 식구로 인식합니다." },
+                { q: "count = 0<br>for i in range(3):<br>&nbsp;&nbsp;&nbsp;&nbsp;count = count + 1<br>print(count) 의 실행 결과는?", options: ["0", "1", "3", "4"], ans: 2, exp: "루프가 3번 돌면서 count가 1씩 3번 증가하므로 최종값은 3이 됩니다." },
+                { q: "for i in range(0, 10, 2): 에서 i의 변화 순서로 알맞은 것은?", options: ["0, 1, 2, 3...", "0, 2, 4, 6, 8", "2, 4, 6, 8, 10", "0, 5, 10"], ans: 1, exp: "range(시작, 끝, 증감) 구조이므로 0부터 시작해 2씩 증가하며 10 전(8)까지 반복합니다." }
+            ],
+            7: [ // IF문 (10문제)
+                { q: "num = 5<br>if num > 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('양수')<br>위 코드를 실행한 결과는?", options: ["양수", "음수", "아무것도 출력 안 됨", "에러"], ans: 0, exp: "num이 5이므로 조건 `num > 0`이 참(True)이 되어 '양수'가 출력됩니다." },
+                { q: "if 조건식 뒤에 반드시 붙여야 하는 문법 기호는 무엇일까요?", options: ["; (세미콜론)", ": (콜론)", ", (쉼표)", ". (마침표)"], ans: 1, exp: "파이썬의 조건문과 반복문 선언부 끝에는 반드시 쌍점 `: (콜론)`을 찍어야 합니다." },
+                { q: "age = 10<br>if age > 12:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('OK')<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('NO')<br>위 코드의 출력 결과는?", options: ["OK", "NO", "OK와 NO 둘 다", "에러"], ans: 1, exp: "age가 10이므로 `age > 12` 조건이 거짓(False)이 되어 else 블록의 'NO'가 출력됩니다." },
+                { q: "파이썬에서 'x와 y가 같다'를 표현하는 올바른 조건식은?", options: ["x = y", "x == y", "x equals y", "x := y"], ans: 1, exp: "값 저장 대입 기호는 `=`, 두 값이 같은지 비교할 때는 `==`를 써야 합니다." },
+                { q: "score = 85<br>if score >= 90:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('A')<br>elif score >= 80:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('B')<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('C')<br>출력 결과는?", options: ["A", "B", "C", "A와 B 둘 다"], ans: 1, exp: "첫번째 if(90 이상)는 거짓이지만, 두번째 elif(80 이상) 조건이 참이므로 'B'가 출력됩니다." },
+                { q: "if 문 아래 실행할 코드의 들여쓰기를 안 했을 때 발생하는 에러는?", options: ["SyntaxError", "IndentationError", "NameError", "TypeError"], ans: 1, exp: "들여쓰기(Indentation)가 빠지면 파이썬은 IndentationError를 발생시킵니다." },
+                { q: "text = 'A'<br>if text.isupper():<br>&nbsp;&nbsp;&nbsp;&nbsp;print('대문자')<br>결과는?", options: ["대문자", "소문자", "알 수 없음", "에러"], ans: 0, exp: "text.isupper()는 글자가 대문자인지 확인하여 참(True)을 반환합니다." },
+                { q: "x = 10<br>if x != 5:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('다르다')<br>에서 `!=` 연산자의 뜻은?", options: ["같다", "다르다", "크다", "작다"], ans: 1, exp: "`!=`는 '같지 않다(다르다)'를 비교하는 연산자입니다." },
+                { q: "num = 7<br>if num % 2 == 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('짝수')<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('홀수')<br>결과는?", options: ["짝수", "홀수", "7", "0"], ans: 1, exp: "7을 2로 나눈 나머지(`%`)는 1이므로 `1 == 0`이 거짓이 되어 '홀수'가 출력됩니다." },
+                { q: "x = 3<br>if x > 5:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('크다')<br>위 코드를 실행하면 어떻게 될까요?", options: ["크다 출력", "작다 출력", "아무것도 출력되지 않고 종료됨", "에러 발생"], ans: 2, exp: "조건이 거짓인데 else 블록이 없으므로 아무것도 하지 않고 코드가 종료됩니다." }
+            ],
+            8: [ // WHILE문 (10문제)
+                { q: "i = 0<br>while i < 3:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)<br>&nbsp;&nbsp;&nbsp;&nbsp;i = i + 1<br>위 코드가 출력하는 숫자의 순서는?", options: ["0, 1, 2, 3", "1, 2, 3", "0, 1, 2", "0, 1"], ans: 2, exp: "i가 0, 1, 2일 때 출력되고, i가 3이 되는 순간 `3 < 3`이 거짓이 되어 루프를 탈출합니다." },
+                { q: "while 조건식에 항상 참이 되는 조건(예: True)을 넣었을 때 나타나는 현상은?", options: ["무한루프 (Infinite Loop)", "자동 종료", "문법 에러", "컴퓨터 자동 재부팅"], ans: 0, exp: "조건이 계속 참이면 멈추지 않고 맴도는 무한루프 상태에 빠지게 됩니다." },
+                { q: "n = 5<br>while n > 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(n)<br>&nbsp;&nbsp;&nbsp;&nbsp;n = n - 1<br>에서 print(n)은 총 몇 번 실행될까요?", options: ["4번", "5번", "6번", "무한히 실행"], ans: 1, exp: "n이 5, 4, 3, 2, 1일 때 조건이 참이므로 총 5번 출력됩니다." },
+                { q: "var1 = 7<br>while var1 != 9:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('실행')<br>위 코드의 심각한 버그(문제점)는 무엇일까요?", options: ["var1 변수가 없음", "var1의 값이 변경되지 않아 무한루프에 빠짐", "!= 연산자 오류", "들여쓰기 오류"], ans: 1, exp: "반복문 안에서 var1의 값을 바꿔주지 않아서 7 != 9 조건이 평생 참이 되어 무한루프가 됩니다." },
+                { q: "text = 'yes'<br>while text == 'yes':<br>&nbsp;&nbsp;&nbsp;&nbsp;text = input('반복할까요? ')<br>사용자가 'no'를 입력하면 어떻게 될까요?", options: ["계속 입력창이 뜸", "반복을 종료하고 루프 탈출", "에러 뿜음", "yes가 자동 입력됨"], ans: 1, exp: "text에 'no'가 저장되면서 `text == 'yes'` 조건이 거짓이 되어 반복문이 종료됩니다." },
+                { q: "while 루프를 강제로 탈출하고 싶을 때 사용하는 파이썬 키워드는?", options: ["stop", "exit", "break", "end"], ans: 2, exp: "반복문 내부에서 `break`를 만나면 조건과 상관없이 즉시 루프를 탈출합니다." },
+                { q: "for문과 while문의 가장 큰 차이점으로 올바른 설명은?", options: ["for문은 출력이 안 된다", "while문은 반복을 못 한다", "for문은 횟수가 정해진 경우, while문은 조건에 따라 반복할 때 유리하다", "차이가 없다"], ans: 2, exp: "for문은 정해진 범위/횟수 반복에, while문은 특정 조건을 만족할 때까지 반복에 특화되어 있습니다." },
+                { q: "a = 10<br>while a >= 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;print('실행')<br>이 코드가 무한루프에 빠진 이유는?", options: ["a가 10으로 시작해서", "a의 값을 줄이는 코드가 없어서", "print가 잘못돼서", "while 뒤에 콜론이 없어서"], ans: 1, exp: "a = a - 1 같은 값 변경 코드가 없어서 a >= 0 조건이 영원히 유지되기 때문입니다." },
+                { q: "i = 1<br>while i <= 5:<br>&nbsp;&nbsp;&nbsp;&nbsp;i = i + 1<br>print(i)<br>루프가 끝난 후 마지막에 print(i)가 출력하는 값은?", options: ["5", "6", "4", "1"], ans: 1, exp: "i가 5일 때 1이 더해져 6이 된 후, `6 <= 5` 조건 검사에서 거짓이 되어 탈출하므로 i는 6입니다." },
+                { q: "터미널 실행 중 실수로 빠진 무한루프를 강제 종료하는 단축키는?", options: ["Ctrl + C", "Ctrl + Z", "Alt + F4", "Enter"], ans: 0, exp: "콘솔/터미널 환경에서 진행 중인 파이썬 무한루프는 Ctrl + C 인터럽트로 강제 종료할 수 있습니다." }
+            ],
+            9: [ // 기타제어문: continue / break / pass (10문제) ⭐ FINAL NEW
+                { q: "반복문 실행 중 '현재 단계만 건너뛰고 다음 반복 단계로 넘어가라'는 뜻을 가진 명령어는?", options: ["break", "continue", "pass", "stop"], ans: 1, exp: "continue는 해당 순서만 건너뛰고(Skip) 반복문의 다음 차례로 계속 진행하게 합니다." },
+                { q: "반복문을 그 즉시 중단하고 제어문 밖으로 완전히 빠져나갈 때 사용하는 명령어는?", options: ["continue", "pass", "break", "exit"], ans: 2, exp: "break는 남아있는 반복 횟수와 상관없이 반복문을 그 자리에서 즉시 종료시킵니다." },
+                { q: "조건문이나 반복문 안에서 '아무 작업도 하지 않고 그대로 지나가라'는 의미로 사용하는 명령어는?", options: ["pass", "break", "continue", "skip"], ans: 0, exp: "pass는 아무 동작도 수행하지 않으며, 문법적 자리 채우기용으로 주로 활용됩니다." },
+                { q: "for i in range(1, 11):<br>&nbsp;&nbsp;&nbsp;&nbsp;if i == 5:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)<br>위 코드의 실행 결과로 올바른 것은?", options: ["1, 2, 3, 4", "1, 2, 3, 4, 6, 7, 8, 9, 10", "1부터 10까지 모두 출력", "5만 출력"], ans: 1, exp: "i가 5일 때 continue를 만나 아래의 print(i)를 건너뛰므로, 5만 제외된 1~4, 6~10이 출력됩니다." },
+                { q: "for i in range(1, 11):<br>&nbsp;&nbsp;&nbsp;&nbsp;if i == 5:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)<br>위 코드의 실행 결과로 올바른 것은?", options: ["1, 2, 3, 4", "1, 2, 3, 4, 5", "1, 2, 3, 4, 6, 7, 8, 9, 10", "아무것도 출력 안 됨"], ans: 0, exp: "i가 1~4일 때는 출력되다가, i가 5가 되는 순간 break를 만나 반복문이 즉시 종료됩니다." },
+                { q: "for i in range(1, 11):<br>&nbsp;&nbsp;&nbsp;&nbsp;if i == 5:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)<br>위 코드의 실행 결과는?", options: ["1, 2, 3, 4", "1, 2, 3, 4, 6, 7, 8, 9, 10", "1, 2, 3, 4, 5, 6, 7, 8, 9, 10", "에러 발생"], ans: 2, exp: "pass는 아무 작업도 하지 않고 통과하므로, 다음 줄인 print(i)가 정상 실행되어 1부터 10까지 모두 출력됩니다." },
+                { q: "개발자들이 코드 구조를 먼저 잡을 때 `if score > 90:` 아래에 `pass`를 적어두는 가장 큰 이유는?", options: ["실행 속도를 2배 빠르게 하려고", "블록 내부가 비어 있으면 IndentationError가 발생하기 때문", "변수를 자동 삭제하려고", "무한루프를 만들려고"], ans: 1, exp: "파이썬은 콜론(:) 아래에 들여쓰기 된 문장이 없으면 문법 에러가 나므로, 나중에 코드를 작성하기 위해 pass로 임시 자리를 채웁니다." },
+                { q: "for i in range(1, 6):<br>&nbsp;&nbsp;&nbsp;&nbsp;if i % 2 == 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)<br>위 코드가 출력하는 숫자는 무엇일까요?", options: ["2, 4", "1, 3, 5", "1, 2, 3, 4, 5", "1, 2"], ans: 1, exp: "i가 짝수(2, 4)일 때마다 continue로 print(i)를 건너뛰므로 홀수인 1, 3, 5만 출력됩니다." },
+                { q: "while True:<br>&nbsp;&nbsp;&nbsp;&nbsp;cmd = input('명령: ')<br>&nbsp;&nbsp;&nbsp;&nbsp;if cmd == 'q':<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break<br>위 코드에서 무한루프를 빠져나가기 위해 입력해야 하는 글자는?", options: ["True", "cmd", "q", "break"], ans: 2, exp: "사용자가 'q'를 입력하면 `cmd == 'q'` 조건이 참이 되어 break가 실행되고 무한루프가 종료됩니다." },
+                { q: "게임에서 보물상자 10개를 차례로 열다가 '황금 열쇠'를 발견한 순간 탐색을 멈추고 싶다면 어떤 키워드를 써야 할까요?", options: ["pass", "continue", "break", "range"], ans: 2, exp: "원하는 목표를 달성하여 나머지 반복 탐색을 즉시 중단할 때는 break가 가장 적합합니다." }
+            ]
+        };
+
+        // 탭 전환 로직
+        function openTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-white');
+                btn.classList.add('text-slate-300');
+            });
+            btnElement.classList.add('active', 'text-white');
+            btnElement.classList.remove('text-slate-300');
+
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // 점수 및 퀴즈 렌더링
+        let currentScore = 0;
+        let attemptedQuestions = new Set();
+
+        function renderAllQuizzes() {
+            for (let secNum = 1; secNum <= 9; secNum++) {
+                const container = document.getElementById(`quiz-container-${secNum}`);
+                if (!container) continue;
+
+                const questions = quizData[secNum];
+                let htmlContent = '';
+                
+                questions.forEach((quiz, index) => {
+                    const qId = `s${secNum}_q${index}`;
+                    let optionsHtml = '';
+                    
+                    quiz.options.forEach((opt, optIndex) => {
+                        const alpha = ['A', 'B', 'C', 'D'][optIndex];
+                        optionsHtml += `
+                            <label class="option-label bg-slate-700 p-3 rounded-lg cursor-pointer flex items-center mb-2">
+                                <input type="radio" name="${qId}" value="${optIndex}" onchange="clearFeedback('${qId}')">
+                                <span class="option-text text-slate-300 ml-2">${alpha}) ${opt}</span>
+                            </label>
+                        `;
+                    });
+
+                    htmlContent += `
+                        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-md flex flex-col">
+                            <div class="text-green-400 font-bold mb-1">Question ${index + 1}</div>
+                            <div class="text-base md:text-lg font-semibold text-white mb-4 leading-snug">${quiz.q}</div>
+                            <div class="flex-1">${optionsHtml}</div>
+                            <button id="btn-${qId}" class="mt-4 bg-green-600 hover:bg-green-500 text-white font-bold py-2 px-4 rounded-lg transition-colors w-full" onclick="checkAnswer(${secNum}, ${index})">정답 확인</button>
+                            <div id="fb-${qId}" class="feedback-box"></div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = htmlContent;
+            }
+        }
+
+        function clearFeedback(qId) {
+            const fb = document.getElementById(`fb-${qId}`);
+            if (fb) fb.style.display = 'none';
+        }
+
+        function checkAnswer(secNum, index) {
+            const qId = `s${secNum}_q${index}`;
+            const quiz = quizData[secNum][index];
+            const correctAnsIndex = quiz.ans;
+            const explanation = quiz.exp;
+
+            const radios = document.getElementsByName(qId);
+            let selectedIndex = -1;
+            
+            for (let i = 0; i < radios.length; i++) {
+                if (radios[i].checked) { selectedIndex = i; break; }
+            }
+
+            const fb = document.getElementById(`fb-${qId}`);
+            const btn = document.getElementById(`btn-${qId}`);
+
+            if (selectedIndex === -1) {
+                fb.className = 'feedback-box feedback-incorrect';
+                fb.style.display = 'block';
+                fb.innerHTML = `⚠️ 답을 먼저 선택해주세요!`;
+                return;
+            }
+
+            fb.style.display = 'block';
+
+            if (!attemptedQuestions.has(qId)) {
+                attemptedQuestions.add(qId);
+                
+                for (let i = 0; i < radios.length; i++) {
+                    radios[i].disabled = true;
+                }
+                
+                if (btn) {
+                    btn.disabled = true;
+                    btn.className = "mt-4 bg-slate-600 text-slate-400 font-bold py-2 px-4 rounded-lg w-full cursor-not-allowed";
+                    btn.innerText = "채점 완료";
+                }
+
+                if (selectedIndex === correctAnsIndex) {
+                    fb.className = 'feedback-box feedback-correct';
+                    fb.innerHTML = `🎉 정답입니다! (+10점) 버그를 성공적으로 잡았습니다.<div class="explanation-text">💡 <b>해설:</b> ${explanation}</div>`;
+                    
+                    currentScore += 10;
+                    const scoreBoard = document.getElementById('score-value').parentElement;
+                    document.getElementById('score-value').innerText = currentScore;
+                    
+                    scoreBoard.classList.add('scale-110', 'text-white', 'bg-green-600', 'border-green-400');
+                    setTimeout(() => {
+                        scoreBoard.classList.remove('scale-110', 'text-white', 'bg-green-600', 'border-green-400');
+                    }, 300);
+                } else {
+                    fb.className = 'feedback-box feedback-incorrect';
+                    const correctText = ['A', 'B', 'C', 'D'][correctAnsIndex];
+                    fb.innerHTML = `💥 버그 발생! 정답은 ${correctText} 입니다.<div class="explanation-text">🚨 <b>오류 원인:</b> ${explanation}</div>`;
+                }
+            }
+        }
+
+        window.onload = renderAllQuizzes;
+    </script>
+</body>
+</html>
